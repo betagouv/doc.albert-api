@@ -14,10 +14,6 @@ Les recommandations d'usage ci-dessous proviennent de l'expérience des utilisat
 
 Vos retours nous sont précieux pour améliorer les modèles et les recommandations d'usage. N'hésitez pas à nous les partager sur notre canal Tchap ou par mail (voir la page [Contact](https://ia.numerique.gouv.fr/outils-ia/albert-api/albert-api-contact/)).
 
-{% hint style="danger" %}
-Les modèles en expérimentation sont en cours de test. Ils ne sont pas optimisés, et leurs limites ne sont pas définitives. Ainsi, leur performance peut être dégradée, et rien ne préjuge de leur pérennisation dans Albert API.
-{% endhint %}
-
 <details>
 
 <summary>bge-m3</summary>
@@ -85,29 +81,29 @@ La limite architecturale est de 8192 tokens, toutefois le modèle a été finetu
 
 <details>
 
-<summary>deepseek-v4-flash <img src="https://img.shields.io/badge/mod%C3%A8le_en_exp%C3%A9rimentation-green" alt="modèle en expérimentation"></summary>
+<summary>deepseek-v4-flash</summary>
 
 MoE spécialisé pour les tâches de code.
 
 {% hint style="warning" %}
-Ce modèle est en phase d'expérimentation du 26 juillet 2026 au 1er décembre 2026. Candidat au remplacement du modèle `openweight-code` à l'issue de cette période.
+Stable. Accès progressivement restreint aux administrations partenaires. Alias `openweight-code` provisoire.
+
+L'expérimentation s'est terminée le 1er décembre 2026. Le modèle est désormais derrière l'alias `openweight-code` **provisoirement**. L'accès sera progressivement restreint aux administrations partenaires ; l'alias `openweight-code` sera alors retiré (les utilisateurs seront prévenus au préalable). Un modèle de code plus léger, ouvert à tous, suivra.
 
 Ce modèle extra-européen peut présenter certaines formes de censure des réponses. Nous recommandons de l'utiliser uniquement pour les cas d'usage de génération de code et non comme un modèle conversationnel généraliste.
-
-Cette phase d'expérimentation a notamment pour objectif d'évaluer l'impact de ces limitations afin de déterminer si elles sont compatibles avec une intégration pérenne dans Albert API. Vos retours sur ce sujet seront particulièrement précieux.
 {% endhint %}
 
 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731" class="button secondary">Model card</a> <a href="https://albert.playground.etalab.gouv.fr" class="button primary">Essayer dans Playground</a>
 
-|                                 |                                      |
-| ------------------------------- | ------------------------------------ |
-| **Nombre de paramètres**        | 284B                                 |
-| **Nombre de paramètres actifs** | 13B                                  |
-| **Licence**                     | MIT                                  |
-| **Type**                        | `text-generation`                    |
-| **Aliases**                     | `deepseek-ai/DeepSeek-V4-Flash-0731` |
-| **Fenêtre de contexte**         | <p>131072</p><p>131072</p>           |
-| **Température recommandée**     | 1.0                                  |
+|                                 |                                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------------- |
+| **Nombre de paramètres**        | 284B                                                                               |
+| **Nombre de paramètres actifs** | 13B                                                                                |
+| **Licence**                     | MIT                                                                                |
+| **Type**                        | `text-generation`                                                                  |
+| **Aliases**                     | `deepseek-ai/DeepSeek-V4-Flash-0731`, `deepseek-v4-flash-0731`, `openweight-code` |
+| **Fenêtre de contexte**         | 131072                                                                             |
+| **Température recommandée**     | 1.0                                                                                |
 
 **Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
 
@@ -132,25 +128,21 @@ Sans le streaming, modèle renvoie un tool call avec un content non vide. En str
 
 <details>
 
-<summary>gemma-4-31b-it <img src="https://img.shields.io/badge/mod%C3%A8le_en_exp%C3%A9rimentation-green" alt="modèle en expérimentation"></summary>
+<summary>gemma-4-31b-it</summary>
 
 Modèle de chat pour des tâches d'une complexité modérée et d'analyse d'images.
 
-{% hint style="warning" %}
-Ce modèle est en phase d'expérimentation du 31 août 2026 au 1er décembre 2026. Candidat au remplacement du modèle `openweight-medium` à l'issue de cette période. A l'issue de cette phase d'expérimentation nous évaluerons a l'aide de vos retours si le modèle est viable pour une intégration pérenne dans Albert API.
-{% endhint %}
-
 <a href="https://huggingface.co/google/gemma-4-31B-it" class="button secondary">Model card</a> <a href="https://albert.playground.etalab.gouv.fr" class="button primary">Essayer dans Playground</a>
 
-|                                 |                         |
-| ------------------------------- | ----------------------- |
-| **Nombre de paramètres**        | 30.7B                   |
-| **Nombre de paramètres actifs** | 30.7B                   |
-| **Licence**                     | Apache 2.0              |
-| **Type**                        | `text-generation`       |
-| **Aliases**                     | `google/gemma-4-31B-it` |
-| **Fenêtre de contexte**         | 131072                  |
-| **Température recommandée**     | 1.0                     |
+|                                 |                                              |
+| ------------------------------- | -------------------------------------------- |
+| **Nombre de paramètres**        | 30.7B                                        |
+| **Nombre de paramètres actifs** | 30.7B                                        |
+| **Licence**                     | Apache 2.0                                   |
+| **Type**                        | `text-generation`                            |
+| **Aliases**                     | `google/gemma-4-31B-it`, `openweight-medium` |
+| **Fenêtre de contexte**         | 131072                                       |
+| **Température recommandée**     | 1.0                                          |
 
 **Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
 
@@ -219,30 +211,19 @@ Sans le streaming, modèle renvoie un tool call avec un content vide. En streami
 
 <details>
 
-<summary>lightonocr-2-1b</summary>
+<summary>lightonocr-3-4b</summary>
 
 Modèle multimodal spécialisé pour l'OCR. Il est le modèle de référence pour l'OCR sur Albert API.
 
-<a href="https://huggingface.co/lightonai/LightOnOCR-2-1B" class="button secondary">Model card</a> <a href="https://albert.playground.etalab.gouv.fr" class="button primary">Essayer dans Playground</a>
+<a href="https://huggingface.co/lightonai/LightOnOCR-3-4B" class="button secondary">Model card</a> <a href="https://albert.playground.etalab.gouv.fr" class="button primary">Essayer dans Playground</a>
 
-|                          |                                              |
-| ------------------------ | -------------------------------------------- |
-| **Nombre de paramètres** | 1B                                           |
-| **Licence**              | Apache 2.0                                   |
-| **Type**                 | `text-generation`                            |
-| **Aliases**              | `lighton/LightOn-OCR-2-1B`, `openweight-ocr` |
-| **Fenêtre de contexte**  | 16384                                        |
+|             |                                               |
+| ----------- | --------------------------------------------- |
+| **Type**    | OCR (multimodal)                              |
+| **Aliases** | `lightonai/LightOnOCR-3-4B`, `openweight-ocr` |
+| **Statut**  | Stable                                        |
 
-{% hint style="success" icon="lightbulb" %}
-Nous observons certaines latences lorsque certains patterns de pixels sont présents dans l'image (un QR code par exemple). Si vous observez des latences élevées, essayez de supprimer ces patterns avant d'envoyer l'image au modèle.
-{% endhint %}
-
-**Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
-
-| Tier               | RPM | RPD    | TPM     | TPD       |
-| ------------------ | --- | ------ | ------- | --------- |
-| Expérimentation    | 50  | 1000   | 128 000 | 2 460 000 |
-| Production limitée | 100 | 50 000 | 246 000 | illimité  |
+<!-- TODO: nombre de paramètres, licence, fenêtre de contexte, limites d'usage -->
 
 ### Capacités
 
@@ -307,7 +288,7 @@ Modèle dense multimodal pour l'instruction, le raisonnement, le code et l'analy
 **Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
 
 {% hint style="warning" %}
-Ce modèle accessible uniquement aux ministères partenaires qui en font la demande. Vous pouvez utiliser le modèle `gpt-oss-120b` comme alternative à ce modèle.
+Ce modèle est accessible uniquement aux administrations partenaires qui en font la demande. Vous pouvez utiliser le modèle `gpt-oss-120b` comme alternative à ce modèle.
 {% endhint %}
 
 ### Capacités
@@ -335,125 +316,12 @@ Modèle d'OCR compatible avec la pile Document AI de Mistral (`/v1/ocr`) permett
 **Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
 
 {% hint style="warning" %}
-Ce modèle accessible uniquement aux ministères partenaires qui en font la demande. Vous pouvez utiliser le modèle `lightonocr-2-1b` comme alternative à ce modèle.
+Ce modèle est accessible uniquement aux administrations partenaires qui en font la demande. Vous pouvez utiliser le modèle `lightonocr-3-4b` comme alternative à ce modèle.
 {% endhint %}
 
 ### Capacités
 
 <table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Mistral Document AI</strong></td><td>/v1/ocr</td><td><a href="../guides/mistral-document-ai.md">mistral-document-ai.md</a></td><td><a href="../.gitbook/assets/icons/file-image.svg">file-image.svg</a></td></tr></tbody></table>
-
-</details>
-
-<details>
-
-<summary>mistral-small-3-2-24b-instruct-2506</summary>
-
-Modèle de chat pour des tâches d'une complexité modérée et d'analyse d'images.
-
-<a href="https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506" class="button secondary">Model card</a> <a href="https://albert.playground.etalab.gouv.fr" class="button primary">Essayer dans Playground</a>
-
-|                             |                                                                      |
-| --------------------------- | -------------------------------------------------------------------- |
-| **Nombre de paramètres**    | 24B                                                                  |
-| **Type**                    | `text-generation`                                                    |
-| **Licence**                 | Apache 2.0                                                           |
-| **Aliases**                 | `mistralai/Mistral-Small-3.2-24B-Instruct-2506`, `openweight-medium` |
-| **Format d'entrées**        | `text`, `image`                                                      |
-| **Fenêtre de contexte**     | 131072                                                               |
-| **Température recommandée** | 0.15                                                                 |
-
-**Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
-
-| Tier               | RPM | RPD    | TPM     | TPD       |
-| ------------------ | --- | ------ | ------- | --------- |
-| Expérimentation    | 50  | 1000   | 128 000 | 2 460 000 |
-| Production limitée | 100 | 50 000 | 246 000 | illimité  |
-
-### Capacités
-
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Chat</strong></td><td>/v1/chat/completions</td><td><a href="../guides/chat-completions.md">chat-completions.md</a></td><td><a href="../.gitbook/assets/icons/message.svg">message.svg</a></td></tr><tr><td><strong>Analyse d'image</strong></td><td>/v1/chat/completions</td><td><a href="../guides/chat-completions.md">chat-completions.md</a></td><td><a href="../.gitbook/assets/icons/eye.svg">eye.svg</a></td></tr><tr><td><strong>Function calling</strong></td><td>/v1/chat/completions</td><td><a href="../guides/function-calling.md">function-calling.md</a></td><td><a href="../.gitbook/assets/icons/screwdriver-wrench.svg">screwdriver-wrench.svg</a></td></tr></tbody></table>
-
-{% hint style="info" icon="screwdriver-wrench" %}
-**Comportement du function calling**
-
-Sans le streaming, modèle renvoie un tool call avec un content vide. En streaming, les arguments sont fragmentés sur plusieurs chunks SSE, et le finish\_reason: "tool\_calls" arrive dans un chunk distinct qui ne contient plus de tool\_calls.
-{% endhint %}
-
-</details>
-
-<details>
-
-<summary>qwen3-coder-30b-a3b-instruct</summary>
-
-<a href="https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct" class="button secondary">Model card</a> <a href="https://albert.playground.etalab.gouv.fr" class="button primary">Essayer dans Playground</a>
-
-|                                 |                                                        |
-| ------------------------------- | ------------------------------------------------------ |
-| **Nombre de paramètres**        | 30.5B                                                  |
-| **Nombre de paramètres actifs** | 3.3B                                                   |
-| **Type**                        | `text-generation`                                      |
-| **Licence**                     | Apache 2.0                                             |
-| **Aliases**                     | `Qwen/Qwen3-Coder-30B-A3B-Instruct`, `openweight-code` |
-| **Fenêtre de contexte**         | 262144                                                 |
-
-MoE orienté code / agentic coding (function calling).
-
-**Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
-
-| Tier               | RPM | RPD    | TPM     | TPD       |
-| ------------------ | --- | ------ | ------- | --------- |
-| Expérimentation    | 50  | 1000   | 128 000 | 2 460 000 |
-| Production limitée | 100 | 50 000 | 246 000 | illimité  |
-
-### Capacités
-
-{% hint style="info" icon="screwdriver-wrench" %}
-**Comportement du function calling**
-
-Sans le streaming, modèle renvoie un tool call avec un content non vide. En streaming, quand le tool call est valide, les arguments sont fragmentés sur plusieurs chunks SSE, et le finish\_reason: "tool\_calls" arrive dans un chunk distinct qui ne contient plus de tool\_calls.
-{% endhint %}
-
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Code</strong></td><td>/v1/chat/completions</td><td><a href="../guides/code.md">code.md</a></td><td><a href="../.gitbook/assets/icons/terminal.svg">terminal.svg</a></td></tr><tr><td><strong>Function calling</strong></td><td>/v1/chat/completions</td><td><a href="../guides/function-calling.md">function-calling.md</a></td><td><a href="../.gitbook/assets/icons/screwdriver-wrench.svg">screwdriver-wrench.svg</a></td></tr></tbody></table>
-
-</details>
-
-<details>
-
-<summary>qwen3-vl-embedding-8b <img src="https://img.shields.io/badge/mod%C3%A8le_en_exp%C3%A9rimentation-green" alt="modèle en expérimentation"></summary>
-
-Embeddings multimodaux (texte, images, captures d’écran, vidéos).
-
-{% hint style="warning" %}
-Ce modèle est en phase d'expérimentation du 26 juillet 2026 au 1er décembre 2026. A l'issue de cette phase d'expérimentation nous évaluerons a l'aide de vos retours si le modèle est viable pour une intégration pérenne dans Albert API.
-{% endhint %}
-
-<a href="https://huggingface.co/Qwen/Qwen3-VL-Embedding-8B" class="button secondary">Model card</a>
-
-|                                     |                              |
-| ----------------------------------- | ---------------------------- |
-| **Nombre de paramètres**            | 8B                           |
-| **Type**                            | `text-embeddings-inference`  |
-| **Licence**                         | Apache 2.0                   |
-| **Aliases**                         | `Qwen/Qwen3-VL-Embedding-8B` |
-| **Fenêtre de contexte**             | 32768                        |
-| **Dimension maximale des vecteurs** | 4096\*                       |
-
-\*La dimension des vecteurs n'est pas modifiable avec ce modèle.
-
-{% hint style="warning" %}
-Ne mélangez pas les vecteurs générés par ce modèle avec un autre modèle d'embeddings : ils ne sont pas comparables.
-{% endhint %}
-
-**Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
-
-| Tier               | RPM | RPD    | TPM      | TPD      |
-| ------------------ | --- | ------ | -------- | -------- |
-| Expérimentation    | 50  | 1000   | illimité | illimité |
-| Production limitée | 100 | 50 000 | illimité | illimité |
-
-### Capacités
-
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Text vectorisation</strong></td><td>/v1/embeddings</td><td><a href="../guides/embeddings.md">embeddings.md</a></td><td><a href="../.gitbook/assets/icons/arrow-up-1-9.svg">arrow-up-1-9.svg</a></td></tr></tbody></table>
 
 </details>
 
@@ -484,6 +352,29 @@ Ne mélangez pas les vecteurs générés par ce modèle avec un autre modèle d'
 
 </details>
 
-## Calendrier des migrations
+## Notes
 
-<table><thead><tr><th>Modèle</th><th width="290.83984375">Supprimé le</th><th>Remplacer par</th></tr></thead><tbody><tr><td><a href="available-models.md#qwen3-coder-30b-a3b-instruct"><code>qwen3-coder-30b-a3b-instruct</code></a></td><td>31 octobre 2026</td><td><a href="available-models.md#deepseek-v4-flash"><code>deepseek-v4-flash</code></a></td></tr><tr><td><a href="available-models.md#mistral-small-3-2-24b-instruct-2506"><code>mistral-small-3-2-24b-instruct-2506</code></a></td><td>1er décembre 2026</td><td><a href="available-models.md#gemma-4-31b-it"><code>gemma-4-31b-it</code></a></td></tr></tbody></table>
+`bge-m3` (`openweight-embeddings`) est désormais le seul modèle d'embeddings disponible.
+
+## Expérimentation et fin de vie
+
+- `deepseek-v4-flash` : l'expérimentation s'est terminée le 1er décembre 2026. Le modèle est désormais derrière l'alias `openweight-code` **provisoirement**. L'accès sera progressivement restreint aux administrations partenaires ; l'alias `openweight-code` sera alors retiré (les utilisateurs seront prévenus au préalable). Un modèle de code plus léger, ouvert à tous, suivra. Ce modèle extra-européen peut présenter certaines formes de censure des réponses ; à utiliser uniquement pour la génération de code.
+- `gemma-4-31b-it` : l'expérimentation s'est terminée le 1er décembre 2026. Le modèle est désormais stable derrière l'alias `openweight-medium`.
+- `qwen3-vl-embedding-8b` : l'expérimentation s'est terminée, modèle retiré sans remplaçant multimodal. Alternative texte : `bge-m3` / `openweight-embeddings`. Les vecteurs ne sont pas compatibles (1024 vs 4096 dimensions) : une réindexation est nécessaire.
+
+### Modèles retirés
+
+| Modèle retiré | Date de retrait | Remplacé par |
+| --- | --- | --- |
+| `qwen3-coder-30b-a3b-instruct` (`Qwen/Qwen3-Coder-30B-A3B-Instruct`) | 1er décembre 2026 | `deepseek-v4-flash` via `openweight-code` (provisoire) |
+| `mistral-small-3-2-24b-instruct-2506` (`mistralai/Mistral-Small-3.2-24B-Instruct-2506`) | 1er décembre 2026 | `gemma-4-31b-it` via `openweight-medium` |
+| `lightonocr-2-1b` (`lightonai/LightOnOCR-2-1B`) | 1er décembre 2026 | `lightonocr-3-4b` via `openweight-ocr` |
+| `qwen3-vl-embedding-8b` (`Qwen/Qwen3-VL-Embedding-8B`) | 1er décembre 2026 | Aucun remplaçant multimodal (alternative texte : `bge-m3`) |
+
+## Restrictions d'accès
+
+- `mistral-medium-3-5` : réservé aux administrations partenaires. Alternative : `gpt-oss-120b`.
+- `mistral-ocr-2512` : réservé aux administrations partenaires. Alternative : `lightonocr-3-4b`.
+  <!-- TODO 4 Dec 2026: mistral-ocr-2512 upgraded to Mistral OCR 4, update ID/aliases once known -->
+- `deepseek-v4-flash` : accès progressivement restreint aux administrations partenaires. Aucune alternative ouverte pour le moment.
+  <!-- TODO: add the light code model when released -->

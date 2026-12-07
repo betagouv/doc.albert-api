@@ -10,10 +10,10 @@ L'**OCR** (*Optical Character Recognition*, reconnaissance optique de caractère
 Albert API propose deux façons de faire de l'OCR :
 
 1. **`/v1/chat/completions`** avec un LLM multimodal fine-tuné pour l'OCR, comme **`openweight-ocr`** : le modèle "lit" l'image envoyée dans le message et retourne le texte extrait (éventuellement accompagné d'un raisonnement).
-2. **`/v1/ocr`** avec **`mistral-ocr-2512`** : cet endpoint reproduit l'[endpoint `/v1/ocr` de l'API SaaS de Mistral AI](https://mistral.ai/news/mistral-ocr/) et donne accès à la pipeline complète d'OCR de Mistral AI, que nous hébergeons nous-mêmes.
+2. **`/v1/ocr`** avec **`mistral-ocr-4-1-1`** : cet endpoint reproduit l'[endpoint `/v1/ocr` de l'API SaaS de Mistral AI](https://mistral.ai/news/mistral-ocr/) et donne accès à la pipeline complète d'OCR de Mistral AI, que nous hébergeons nous-mêmes.
 
 {% hint style="warning" %}
-⚠️ **`mistral-ocr-2512`** n'est **pas accessible à l'ensemble des utilisateurs**. Si vous n'y avez pas accès, utilisez `/v1/chat/completions` avec **`openweight-ocr`**, qui couvre la grande majorité des besoins d'OCR et est disponible par défaut.
+⚠️ **`mistral-ocr-4-1-1`** n'est **pas accessible à l'ensemble des utilisateurs**. Si vous n'y avez pas accès, utilisez `/v1/chat/completions` avec **`openweight-ocr`**, qui couvre la grande majorité des besoins d'OCR et est disponible par défaut.
 {% endhint %}
 
 {% hint style="info" %}
@@ -21,7 +21,7 @@ Albert API propose deux façons de faire de l'OCR :
 
 Par défaut, utilisez `/v1/chat/completions` avec `openweight-ocr` : c'est le modèle que nous mettons à disposition de tous les utilisateurs, aussi bien pour extraire du texte que pour combiner cette extraction avec du raisonnement (résumé, question-réponse, extraction de champs précis...) en une seule requête.
 
-Si vous avez accès à `mistral-ocr-2512` et que vous avez besoin de la pipeline d'OCR complète de Mistral AI (extraction fidèle et structurée du texte d'un document entier, annotations, etc.), utilisez `/v1/ocr`, notamment pour l'intégrer ensuite dans un pipeline de [RAG](rag.md).
+Si vous avez accès à `mistral-ocr-4-1-1` et que vous avez besoin de la pipeline d'OCR complète de Mistral AI (extraction fidèle et structurée du texte d'un document entier, annotations, etc.), utilisez `/v1/ocr`, notamment pour l'intégrer ensuite dans un pipeline de [RAG](rag.md).
 {% endhint %}
 
 Pour connaître les modèles compatibles avec ces endpoints, voir [notre documentation dédiées aux modèles disponibles](../modeles/available-models.md).
@@ -158,7 +158,7 @@ Conseils :
 ## Méthode 2 (accès restreint) : OCR avec l'endpoint `/v1/ocr`
 
 {% hint style="warning" %}
-⚠️ Cette méthode repose sur **`mistral-ocr-2512`**, modèle **non accessible à l'ensemble des utilisateurs**. Si vous n'y avez pas accès, utilisez plutôt la [Méthode 1](#méthode-1-par-défaut-ocr-avec-lendpoint-v1chatcompletions) avec `openweight-ocr`.
+⚠️ Cette méthode repose sur **`mistral-ocr-4-1-1`**, modèle **non accessible à l'ensemble des utilisateurs**. Si vous n'y avez pas accès, utilisez plutôt la [Méthode 1](#méthode-1-par-défaut-ocr-avec-lendpoint-v1chatcompletions) avec `openweight-ocr`.
 {% endhint %}
 
 L'endpoint **`POST /v1/ocr`** reproduit l'endpoint `/v1/ocr` de l'API SaaS de Mistral AI et donne accès à la pipeline complète d'OCR de Mistral AI, hébergée par nos soins (offre Mistral Entreprise on-premise). Il prend en entrée un **document** ou une **image** référencé(e) dans le corps de la requête JSON et retourne, pour chaque page, le texte extrait (au format markdown) ainsi que, selon la configuration, des **annotations**.
@@ -167,11 +167,11 @@ Pour le détail complet des clés et schémas, voir la [page de l'endpoint OCR](
 
 ### Modèle disponible
 
-Le seul modèle disponible sur cet endpoint est **`mistral-ocr-2512`**, de type `image-to-text` (voir le guide [Types de modèles](../modeles/model-types.md)). Vous pouvez vérifier votre accès en récupérant la liste des modèles disponibles sur votre instance avec `GET /v1/models` (voir le guide [Modèles (liste)](models.md)).
+Le seul modèle disponible sur cet endpoint est **`mistral-ocr-4-1-1`**, de type `image-to-text` (voir le guide [Types de modèles](../modeles/model-types.md)). Les aliases `mistral-ocr-latest` et `mistral-ocr-2512` restent acceptés. Vous pouvez vérifier votre accès en récupérant la liste des modèles disponibles sur votre instance avec `GET /v1/models` (voir le guide [Modèles (liste)](models.md)).
 
 ### Paramètres principaux
 
-* **`model`** (requis) — `mistral-ocr-2512`.
+* **`model`** (requis) — `mistral-ocr-4-1-1` (ou un de ses aliases).
 * **`document`** (requis) — objet décrivant la source à traiter :
   * `{"type": "document_url", "document_url": "https://..."}` pour un PDF/document (URL classique ou data URL `data:application/pdf;base64,...`) ;
   * `{"type": "image_url", "image_url": "https://..."}` pour une image (URL classique ou data URL `data:image/...;base64,...`).
@@ -192,7 +192,7 @@ curl -sS "https://albert.api.etalab.gouv.fr/v1/ocr" \
   -H "Authorization: Bearer $ALBERT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "mistral-ocr-2512",
+    "model": "mistral-ocr-4-1-1",
     "document": {
       "type": "document_url",
       "document_url": "https://www.princexml.com/samples/magic6/magic.pdf"
@@ -211,7 +211,7 @@ response = requests.post(
     url="https://albert.api.etalab.gouv.fr/v1/ocr",
     headers={"Authorization": f"Bearer {os.environ['ALBERT_API_KEY']}"},
     json={
-        "model": "mistral-ocr-2512",
+        "model": "mistral-ocr-4-1-1",
         "document": {
             "type": "document_url",
             "document_url": "https://www.princexml.com/samples/magic6/magic.pdf",
@@ -236,7 +236,7 @@ const response = await fetch("https://albert.api.etalab.gouv.fr/v1/ocr", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    model: "mistral-ocr-2512",
+    model: "mistral-ocr-4-1-1",
     document: {
       type: "document_url",
       document_url: "https://www.princexml.com/samples/magic6/magic.pdf",
@@ -267,7 +267,7 @@ curl -sS "https://albert.api.etalab.gouv.fr/v1/ocr" \
   -H "Authorization: Bearer $ALBERT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "mistral-ocr-2512",
+    "model": "mistral-ocr-4-1-1",
     "document": {
       "type": "document_url",
       "document_url": "data:application/pdf;base64,${PDF_BASE64}"
@@ -290,7 +290,7 @@ response = requests.post(
     url="https://albert.api.etalab.gouv.fr/v1/ocr",
     headers={"Authorization": f"Bearer {os.environ['ALBERT_API_KEY']}"},
     json={
-        "model": "mistral-ocr-2512",
+        "model": "mistral-ocr-4-1-1",
         "document": {
             "type": "document_url",
             "document_url": f"data:application/pdf;base64,{pdf_base64}",
@@ -317,7 +317,7 @@ const response = await fetch("https://albert.api.etalab.gouv.fr/v1/ocr", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    model: "mistral-ocr-2512",
+    model: "mistral-ocr-4-1-1",
     document: {
       type: "document_url",
       document_url: `data:application/pdf;base64,${pdfBase64}`,
@@ -343,7 +343,7 @@ curl -sS "https://albert.api.etalab.gouv.fr/v1/ocr" \
   -H "Authorization: Bearer $ALBERT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "mistral-ocr-2512",
+    "model": "mistral-ocr-4-1-1",
     "document": {
       "type": "image_url",
       "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/ReceiptSwiss.jpg/1280px-ReceiptSwiss.jpg"
@@ -364,7 +364,7 @@ response = requests.post(
     url="https://albert.api.etalab.gouv.fr/v1/ocr",
     headers={"Authorization": f"Bearer {os.environ['ALBERT_API_KEY']}"},
     json={
-        "model": "mistral-ocr-2512",
+        "model": "mistral-ocr-4-1-1",
         "document": {"type": "image_url", "image_url": image_url},
         "include_image_base64": True,
     },
@@ -385,7 +385,7 @@ const response = await fetch("https://albert.api.etalab.gouv.fr/v1/ocr", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    model: "mistral-ocr-2512",
+    model: "mistral-ocr-4-1-1",
     document: {
       type: "image_url",
       image_url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/ReceiptSwiss.jpg/1280px-ReceiptSwiss.jpg",

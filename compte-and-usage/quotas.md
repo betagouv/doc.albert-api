@@ -271,7 +271,7 @@ Voici un exemple de requête avec sa réponse :
 
 ```json
 {
-    "model": "mistral-ocr-2512",
+    "model": "mistral-ocr-4-1-1",
     "document": {
         "type": "document_url",
         "document_url": "https://example.com/facture.pdf"
@@ -284,7 +284,7 @@ Voici un exemple de requête avec sa réponse :
 ```json
 {
     "id": "ocr-1234567890",
-    "model": "mistral-ocr-2512",
+    "model": "mistral-ocr-4-1-1",
     "pages": [
         {
             "index": 0,

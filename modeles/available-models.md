@@ -299,19 +299,19 @@ Ce modèle est accessible uniquement aux administrations partenaires qui en font
 
 <details>
 
-<summary>mistral-ocr-2512 <img src="https://img.shields.io/badge/mod%C3%A8le_partenaire-red" alt="modèle partenaire"></summary>
+<summary>mistral-ocr-4-1-1 <img src="https://img.shields.io/badge/mod%C3%A8le_partenaire-red" alt="modèle partenaire"></summary>
 
-Modèle d'OCR compatible avec la pile Document AI de Mistral (`/v1/ocr`) permettant d’extraire du texte et des images entremêlés.
+Modèle d'OCR compatible avec la pile Document AI de Mistral (`/v1/ocr`) permettant d’extraire du texte et des images entremêlés. L'identifiant `mistral-ocr-2512` reste accepté comme alias.
 
-<a href="https://mistral.ai/news/mistral-ocr-3/" class="button secondary">Model card</a> <a href="https://albert.playground.etalab.gouv.fr" class="button primary">Essayer dans Playground</a>
+<a href="https://mistral.ai/news/ocr-4/" class="button secondary">Model card</a> <a href="https://albert.playground.etalab.gouv.fr" class="button primary">Essayer dans Playground</a>
 
-|                          |                    |
-| ------------------------ | ------------------ |
-| **Nombre de paramètres** | 3B                 |
-| **Type**                 | `image-to-text`    |
-| **Licence**              | `propriétaire`     |
-| **Aliases**              | `mistral-ocr-2512` |
-| **Fenêtre de contexte**  | 16384              |
+|                          |                                            |
+| ------------------------ | ------------------------------------------ |
+| **Nombre de paramètres** | 3B                                         |
+| **Type**                 | `image-to-text`                            |
+| **Licence**              | `propriétaire`                             |
+| **Aliases**              | `mistral-ocr-latest`, `mistral-ocr-2512` |
+| **Fenêtre de contexte**  | 16384                                      |
 
 **Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
 
@@ -374,7 +374,6 @@ Ce modèle est accessible uniquement aux administrations partenaires qui en font
 ## Restrictions d'accès
 
 - `mistral-medium-3-5` : réservé aux administrations partenaires. Alternative : `gpt-oss-120b`.
-- `mistral-ocr-2512` : réservé aux administrations partenaires. Alternative : `lightonocr-3-4b`.
-  <!-- TODO 4 Dec 2026: mistral-ocr-2512 upgraded to Mistral OCR 4, update ID/aliases once known -->
+- `mistral-ocr-4-1-1` : réservé aux administrations partenaires. Alternative : `lightonocr-3-4b`.
 - `deepseek-v4-flash` : accès progressivement restreint aux administrations partenaires. Aucune alternative ouverte pour le moment.
   <!-- TODO: add the light code model when released -->

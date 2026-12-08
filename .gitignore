@@ -17,3 +17,4 @@ doc_test_discrepancies*.json
 Documentation and Conception.md
 doc.albert-api.code-workspace
 .DS_Store
+tmp-website-quotas-tables.html

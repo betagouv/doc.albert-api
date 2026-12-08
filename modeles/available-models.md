@@ -38,6 +38,7 @@ Model d'embeddings de référence pour la vectorisation de texte.
 | ------------------ | ---- | ------- | -------- | -------- |
 | Expérimentation    | 500  | 50 000  | illimité | illimité |
 | Production limitée | 2000 | 200 000 | illimité | illimité |
+| Production         | 4000 | 400 000 | illimité | illimité |
 
 ### Capacités
 
@@ -72,6 +73,7 @@ La limite architecturale est de 8192 tokens, toutefois le modèle a été finetu
 | ------------------ | ---- | ------- | -------- | -------- |
 | Expérimentation    | 500  | 50 000  | illimité | illimité |
 | Production limitée | 2000 | 200 000 | illimité | illimité |
+| Production         | 4000 | 400 000 | illimité | illimité |
 
 ### Capacités
 
@@ -110,7 +112,8 @@ Ce modèle extra-européen peut présenter certaines formes de censure des répo
 | Tier               | RPM | RPD      | TPM     | TPD      |
 | ------------------ | --- | -------- | ------- | -------- |
 | Expérimentation    | 50  | illimité | 246 000 | illimité |
-| Production limitée | 50  | illimité | 246 000 | illimité |
+| Production limitée | 50  | illimité | 256 000 | illimité |
+| Production         | 200 | 1 000 000 | illimité | illimité |
 
 ### Capacités
 
@@ -146,10 +149,11 @@ Modèle de chat pour des tâches d'une complexité modérée et d'analyse d'imag
 
 **Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
 
-| Tier               | RPM | RPD    | TPM     | TPD       |
-| ------------------ | --- | ------ | ------- | --------- |
-| Expérimentation    | 50  | 1000   | 128 000 | 2 460 000 |
-| Production limitée | 100 | 50 000 | 246 000 | illimité  |
+| Tier               | RPM | RPD      | TPM     | TPD       |
+| ------------------ | --- | -------- | ------- | --------- |
+| Expérimentation    | 25  | 500      | 128 000 | 2 460 000 |
+| Production limitée | 50  | illimité | 246 000 | illimité  |
+| Production         | 200 | 100 000  | illimité | illimité  |
 
 ### Capacités
 
@@ -192,10 +196,11 @@ Les tokens de raisonnement consomment le budget `max_tokens` : prévoyez une mar
 
 **Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
 
-| Tier               | RPM | RPD  | TPM     | TPD       |
-| ------------------ | --- | ---- | ------- | --------- |
-| Expérimentation    | 10  | 1000 | 128 000 | 1 280 000 |
-| Production limitée | 50  | 5000 | 246 000 | illimité  |
+| Tier               | RPM | RPD    | TPM     | TPD       |
+| ------------------ | --- | ------ | ------- | --------- |
+| Expérimentation    | 10  | 1000   | 128 000 | 1 280 000 |
+| Production limitée | 50  | 5000   | 246 000 | illimité  |
+| Production         | 200 | 50 000 | illimité | illimité  |
 
 ### Capacités
 
@@ -223,7 +228,15 @@ Modèle multimodal spécialisé pour l'OCR. Il est le modèle de référence pou
 | **Aliases** | `lightonai/LightOnOCR-3-4B`, `openweight-ocr` |
 | **Statut**  | Stable                                        |
 
-<!-- TODO: nombre de paramètres, licence, fenêtre de contexte, limites d'usage -->
+<!-- TODO: nombre de paramètres, licence, fenêtre de contexte -->
+
+**Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
+
+| Tier               | RPM | RPD    | TPM     | TPD       |
+| ------------------ | --- | ------ | ------- | --------- |
+| Expérimentation    | 50  | 1000   | 128 000 | 2 460 000 |
+| Production limitée | 100 | 50 000 | 246 000 | illimité  |
+| Production         | 200 | 100 000 | illimité | illimité |
 
 ### Capacités
 
@@ -251,10 +264,11 @@ Modèle multimodal généraliste de petite taille, idéal pour des tâches simpl
 
 **Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
 
-| Tier               | RPM | RPD    | TPM     | TPD       |
-| ------------------ | --- | ------ | ------- | --------- |
-| Expérimentation    | 50  | 1000   | 128 000 | 2 460 000 |
-| Production limitée | 100 | 50 000 | 246 000 | illimité  |
+| Tier               | RPM | RPD      | TPM     | TPD       |
+| ------------------ | --- | -------- | ------- | --------- |
+| Expérimentation    | 50  | 1000     | 128 000 | 2 460 000 |
+| Production limitée | 100 | 50 000   | 246 000 | illimité  |
+| Production         | 200 | illimité | illimité | illimité  |
 
 ### Capacités
 
@@ -291,6 +305,10 @@ Modèle dense multimodal pour l'instruction, le raisonnement, le code et l'analy
 Ce modèle est accessible uniquement aux administrations partenaires qui en font la demande. Vous pouvez utiliser le modèle `gpt-oss-120b` comme alternative à ce modèle.
 {% endhint %}
 
+| Tier       | RPM | RPD     | TPM      | TPD      |
+| ---------- | --- | ------- | -------- | -------- |
+| Production | 200 | 100 000 | illimité | illimité |
+
 ### Capacités
 
 <table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Chat</strong></td><td>/v1/chat/completions</td><td><a href="../guides/chat-completions.md">chat-completions.md</a></td><td><a href="../.gitbook/assets/icons/message.svg">message.svg</a></td></tr><tr><td><strong>Analyse d'image</strong></td><td>/v1/chat/completions</td><td><a href="../guides/chat-completions.md">chat-completions.md</a></td><td><a href="../.gitbook/assets/icons/eye.svg">eye.svg</a></td></tr><tr><td><strong>Reasoning</strong></td><td>/v1/chat/completions</td><td><a href="../guides/reasoning.md">reasoning.md</a></td><td><a href="../.gitbook/assets/icons/brain.svg">brain.svg</a></td></tr><tr><td><strong>Tool calling</strong></td><td>/v1/chat/completions</td><td><a href="../guides/function-calling.md">function-calling.md</a></td><td><a href="../.gitbook/assets/icons/screwdriver-wrench.svg">screwdriver-wrench.svg</a></td></tr></tbody></table>
@@ -319,6 +337,10 @@ Modèle d'OCR compatible avec la pile Document AI de Mistral (`/v1/ocr`) permett
 Ce modèle est accessible uniquement aux administrations partenaires qui en font la demande. Vous pouvez utiliser le modèle `lightonocr-3-4b` comme alternative à ce modèle.
 {% endhint %}
 
+| Tier       | RPM | RPD    | TPM       | TPD      |
+| ---------- | --- | ------ | --------- | -------- |
+| Production | 200 | 10 000 | 5 000 000 | illimité |
+
 ### Capacités
 
 <table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Mistral Document AI</strong></td><td>/v1/ocr</td><td><a href="../guides/mistral-document-ai.md">mistral-document-ai.md</a></td><td><a href="../.gitbook/assets/icons/file-image.svg">file-image.svg</a></td></tr></tbody></table>
@@ -341,10 +363,11 @@ Ce modèle est accessible uniquement aux administrations partenaires qui en font
 
 **Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
 
-| Tier               | RPM | RPD  | TPM      | TPD      |
-| ------------------ | --- | ---- | -------- | -------- |
-| Expérimentation    | 50  | 1000 | illimité | illimité |
-| Production limitée | 100 | 5000 | illimité | illimité |
+| Tier               | RPM | RPD    | TPM      | TPD      |
+| ------------------ | --- | ------ | -------- | -------- |
+| Expérimentation    | 50  | 1000   | illimité | illimité |
+| Production limitée | 100 | 50 000 | illimité | illimité |
+| Production         | 200 | 100 000 | illimité | illimité |
 
 ### Capacités
 

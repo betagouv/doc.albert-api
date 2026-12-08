@@ -7,7 +7,7 @@ Chaque compte dispose de limites de consommation. Ces limites sont configurées 
 
 Les limites sont comptabilisées uniquement sur les endpoints qui appellent des modèles : `/v1/audio/transcriptions`, `/v1/chat/completions`, `/v1/embeddings`, `/v1/ocr` et `/v1/rerank`.
 
-Vous pouvez consulter les limites par token et par requête pour chaque modèle dans la documentation des modèles disponibles [ici](../modeles/available-models.md). **Les limites sont définies selon des niveaux d’accès : expérimentation, production limitée ou partenaire.**
+Vous pouvez consulter les limites par token et par requête pour chaque modèle dans la documentation des modèles disponibles [ici](../modeles/available-models.md). **Les limites sont définies selon des niveaux d’accès : expérimentation, production limitée, production ou partenaire.**
 
 ## Niveaux d'accès (tiers)
 
@@ -44,6 +44,21 @@ Nous appliquerons ensuite les quotas de « Production limitée » sur le compte 
 ### Conditions d'utilisation
 
 Ce niveau permet d'utiliser Albert API avec des volumes plus importants qu'en expérimentation, dans la limite des quotas de production limitée.
+
+</details>
+
+<details>
+
+<summary><strong>🏭 Production</strong></summary>
+
+### Conditions d'accès
+
+Ce niveau correspond aux quotas de production standard (au-delà de la production limitée). Pour y accéder, contactez albert.api@numerique.gouv.fr.
+
+### Conditions d'utilisation
+
+* Quotas d'utilisation élevés, détaillés par modèle sur la page [Modèles disponibles](../modeles/available-models.md)
+* Pas de garantie de disponibilité équivalente au niveau partenaire
 
 </details>
 
@@ -385,7 +400,7 @@ La réponse contient un élément par modèle auquel vous avez accès :
 {% endtab %}
 {% endtabs %}
 
-Les limites TPM, TPD, RPM et RPD de chaque modèle par niveau d’accès sont aussi listées sur la page [Modèles disponibles](../modeles/available-models.md).
+Les limites TPM, TPD, RPM et RPD de chaque modèle par niveau d’accès (expérimentation, production limitée, production) sont aussi listées sur la page [Modèles disponibles](../modeles/available-models.md).
 
 ### Suivre sa consommation en temps réel
 

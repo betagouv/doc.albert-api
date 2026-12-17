@@ -1,11 +1,30 @@
 ---
-icon: "terminal"
+icon: terminal
 ---
+
 # Coder avec Albert API
 
 Albert API expose une API compatible OpenAI. Vous pouvez donc configurer la plupart des agents de code (en terminal et dans votre éditeur) pour qu'ils utilisent les modèles souverains de l'État hébergés sur AlbertAPI
 
 Cette page liste les configurations pour les principaux outils actuels.
+
+{% hint style="info" %}
+**Codebox** est un kit construit par la DINUM pour coder en sécurité avec un agent IA. Il vous permet de lancer :
+
+* un harnais : OpenCode ou Pi ;
+* dans une VM : microsandbox ou agent-vm ;
+* avec le fournisseur d'inférence de votre choix : Albert API, Mistral, un provider tiers compatible OpenAI (OpenRouter, OpenAI…) ou des modèles locaux ;
+* et des skills : DSFR, accessibilité, sécurité ANSSI, etc.
+
+Avec microsandbox, la VM par défaut, codebox protège votre poste :
+
+* **espace de travail dédié** : l'agent travaille sur une copie de votre projet, avec son propre dépôt Git, sans risque de corrompre votre `.git` local ;
+* **filtrage des fichiers exposés** : les fichiers `.env`, les fichiers ignorés par Git et les liens symboliques ne lui sont pas transmis ;
+* **analyse de fuite de secrets** : les fichiers contenant des clés ou des mots de passe sont écartés avant chaque copie, et votre clé d'API n'est jamais lisible par l'agent ;
+* **filtrage réseau** : l'agent ne joint que votre provider d'inférence et les services que vous approuvez.
+
+Voir le dépôt [etalab-ia/codebox](https://github.com/etalab-ia/codebox).
+{% endhint %}
 
 ## Principe général
 
@@ -75,7 +94,7 @@ La clé `shell` ci-dessus concerne Windows avec Git Bash. Supprimez-la sous macO
 
 <details>
 
-<summary><strong>OpenCode V1 </strong></summary>
+<summary><strong>OpenCode V1</strong></summary>
 
 {% hint style="info" %}
 OpenCode a lancé [OpenCode V2](https://opencode.ai/v2/docs) en Septembre 2026. L'installation ci-dessous fonctionne avec [OpenCode V1](https://opencode.ai/docs).
@@ -160,7 +179,6 @@ Sous Windows avec Git Bash, ajoutez `"shell": "C:\\Program Files\\Git\\bin\\bash
   }
 }
 ```
-
 
 </details>
 
@@ -273,6 +291,6 @@ Albert API ne répond pas sur ces endpoints :
 
 * `POST /v1/responses`, le format récent d'OpenAI, utilisé notamment par Codex CLI
 * `POST /v1/messages`, le format d'Anthropic, utilisé par Claude Code
-* `POST /v1/completions`, le format historique utilisé pour l'autocomplétion&#x20;
+* `POST /v1/completions`, le format historique utilisé pour l'autocomplétion
 
-Ces outils ne peuvent donc pas être branchés directement sur Albert API. llm-proxy (voir la section Pi ci-dessus) expose ces formats en local et les traduit vers Albert API. Le dépot de llm-proxy contient un guide par outil.&#x20;
+Ces outils ne peuvent donc pas être branchés directement sur Albert API. llm-proxy (voir la section Pi ci-dessus) expose ces formats en local et les traduit vers Albert API. Le dépot de llm-proxy contient un guide par outil.

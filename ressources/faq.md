@@ -5,60 +5,31 @@ icon: comment-question
 
 # Foire aux questions (FAQ)
 
+{% hint style="success" icon="sparkles" %}
+**Le plus rapide : posez votre question à l'[assistant IA de cette documentation](https://guides.ia.numerique.gouv.fr/albert-api?ask=).** Il connaît toutes les pages de ce site et répond en quelques secondes.
+{% endhint %}
+
+## Accès et compte
+
+<details>
+
+<summary><strong>Albert API, l'Assistant IA, Transcripts : quelle différence ?</strong></summary>
+
+* **Albert API** est une API pour les développeurs : elle permet de brancher des modèles d'IA dans une application ou un script. Le playground sert seulement à créer des clés et à tester.
+* L'**[Assistant IA](https://assistant.numerique.gouv.fr/)** est un assistant conversationnel prêt à l'emploi pour les agents.
+* **[Transcripts](https://transcripts.numerique.gouv.fr/)** transcrit et résume vos réunions.
+
+L'Assistant et Transcripts sont portés par d'autres équipes : l'adresse de support d'Albert API ne peut pas répondre à leur sujet.
+
+</details>
+
 <details>
 
 <summary><strong>Pourquoi mon compte n'est pas autorisé ?</strong></summary>
 
-Lors de votre connexion au [playground](https://albert.playground.etalab.gouv.fr/) d'Albert API via ProConnect, vous arrivez sur la page suivante vous indiquant que votre accès n'est pas autorisé.
+Seules les administrations de l'État et les organismes placés sous sa tutelle ont accès à Albert API, et l'éligibilité est vérifiée par ProConnect à partir de votre **adresse professionnelle**.
 
-{% hint style="info" icon="circle-info" %}
-Si vous souhaitez vous connecter avec un autre compte **cliquez sur&#x20;**_**Logout pour réinitialiser la connexion**._
-{% endhint %}
-
-**4 cas de figures vous permettent d'accéder à Albert API :**<br>
-
-1.  **🇫🇷 Je suis une administration de l'État ou un organisme sous sa tutelle**
-
-    La condition d'accès à Albert API est d'appartenir une administration de l'État ou un organisme sous sa tutelle ([en savoir plus](faq.md#comment-savoir-si-je-suis-eligible-a-lacces-a-albert-api)).
-
-    Si vous êtes dans ce cas, vous devez impérativement vous connectez avec votre adresse professionnelle. En effet, cette condition est évaluée directement par ProConnect, pas par Albert API.
-
-    Si malgré l'utilisation de votre adresse professionnelle votre compte est toujours bloqué, il convient alors de réaliser une demande d'accès aux produits et services mis à disposition par la DINUM pour autoriser votre administration. Pour cela vous rendez-vous sur le [DataPass](https://datapass.api.gouv.fr/formulaires/produits_dinum/demande/nouveau) dédié.
-
-    Veillez à fournir toutes les informations qui vous sembleraient utiles à porter à notre connaissance pour déterminer votre lien avec l'État.<br>
-2.  **🏢 Je suis une entreprise privée souhaitant intégrer Albert API**
-
-    Vous êtes une entreprise privée et vous souhaitez proposer Albert API comme API d'inférence de votre service pour vos clients administration publiques.
-
-    ⚠️ Pour être éligible, vos clients doivent être des administrations de l'État ou des organismes sous sa tutelle ([en savoir plus](faq.md#comment-savoir-si-je-suis-eligible-a-lacces-a-albert-api)).
-
-    Dans ce cas, nous vous mettons à disposez un accès "bac à sable" limité afin que vous puissiez intégrer au mieux Albert API dans votre service. Pour en faire la demande, merci de nous écrire à l'adresse suivante [albert.api@numerique.gouv.fr](mailto:albert.api@numerique.gouv.fr?subject=Demande%20entreprise%20d%27acc%C3%A8s%20%C3%A0%20Albert%20API).<br>
-3.  **👤 Je suis une administration territoriale relevant d'une co-tutelle de l'État**
-
-    Les administrations territoriales ne sont pas éligibles à l'accès à Albert API. En effet, seules les administrations de l'État ou les organismes sous sa tutelle peuvent y prétendre.
-
-    Toutefois, certaines administrations territoriales disposent d'une co-tutelle de l'État ([en savoir plus](faq.md#comment-savoir-si-je-releve-dune-administration-de-letat-ou-dun-organisme-sous-sa-tutelle)). Dans ce cas, vous devez impérativement vous connectez avec votre adresse professionnelle. En effet, cette condition est évaluée directement par ProConnect, pas par Albert API.
-
-    Si malgré l'utilisation de votre adresse professionnelle votre compte est toujours bloqué, il convient alors de réaliser une demande d'accès aux produits et services mis à disposition par la DINUM pour autoriser votre administration. Pour cela vous rendez-vous sur le [DataPass](https://datapass.api.gouv.fr/formulaires/produits_dinum/demande/nouveau) dédié.
-
-    Veillez à fournir toutes les informations qui vous sembleraient utiles à porter à notre connaissance pour déterminer votre lien avec l'État.
-4.  **🤝 Je suis association chargée d'une mission de service publique**
-
-    Par principe, les associations ne sont pas éligible à l'accès à Albert API. En effet, seules les administrations de l'État ou les organismes sous sa tutelle peuvent y prétendre.
-
-    Toutefois, certaines associations chargée d'une mission de service publique disposent d'une co-tutelle de l'État ([en savoir plus](faq.md#comment-savoir-si-je-releve-dune-administration-de-letat-ou-dun-organisme-sous-sa-tutelle)). Dans ce cas, vous devez impérativement vous connectez avec votre adresse professionnelle. En effet, cette condition est évaluée directement par ProConnect, pas par Albert API.
-
-    Si malgré l'utilisation de votre adresse professionnelle votre compte est toujours bloqué, il convient alors de réaliser une demande d'accès aux produits et services mis à disposition par la DINUM pour autoriser votre administration. Pour cela vous rendez-vous sur le [DataPass](https://datapass.api.gouv.fr/formulaires/produits_dinum/demande/nouveau) dédié.
-
-    Veillez à fournir toutes les informations qui vous sembleraient utiles à porter à notre connaissance pour déterminer votre lien avec l'État.
-
-{% hint style="info" icon="lightbulb" %}
-Nous vous recommandons d'utiliser une adresse mail de service pour gérer vos accès en production d'Albert API.
-{% endhint %}
-
-**Vous ne vous reconnaissez pas dans un de ces cas ?**
-
-Malheureusement vous n'êtes pas éligible à Albert API. Si vous pensez qu'il s'agit d'une erreur vous pouvez nous écrire à l'adresse suivante [albert.api@numerique.gouv.fr](mailto:albert.api@numerique.gouv.fr?subject=Demande%20non%20%C3%A9ligible%20d%27acc%C3%A8s%20%C3%A0%20Albert%20API%20).
+Les cas possibles (collectivités, entreprises, associations, étudiants…) et la marche à suivre sont détaillés sur la page [Accès et éligibilité](../prise-en-main/acces-et-eligibilite.md).
 
 </details>
 
@@ -66,37 +37,43 @@ Malheureusement vous n'êtes pas éligible à Albert API. Si vous pensez qu'il s
 
 <summary><strong>Comment savoir si je relève d'une administration de l'État ou d'un organisme placé sous sa tutelle ?</strong></summary>
 
-La DINUM met à disposition ses services, dont fait partie Albert API, aux administrations de l’État et aux organismes placés sous sa tutelle.
-
-Pour ce deuxième cas, la tutelle de l'État n'a pas l'obligation d'être exclusive. En effet, une co-tutelle suffit pour être éligible à Albert API. Cela concerne par exemple certaines administrations territoriales ou associations chargées d'une mission d'intérêt général.
-
-Ce lien avec l'État est déterminé dans les documents qui définissent vos activités (loi, décret, arrêté, convention constitutive, statuts, etc.). **En cas de difficultés rapprochez vous de votre service juridique.**
-
-Tous les organismes répondant à ce critère ne sont pas systématiquement référencé par ProConnect. Pour corriger cela, la DINUM met à votre disposition un [DataPass](https://datapass.api.gouv.fr/formulaires/produits_dinum/demande/nouveau) afin de réaliser **une demande d'accès aux produits et services mis à disposition par la DINUM.**
-
-Veillez à fournir toutes les informations qui vous sembleraient utiles à porter à notre connaissance pour déterminer votre lien avec l'État.
+Le lien avec l'État est défini dans les textes qui encadrent votre organisme (loi, décret, statuts, convention constitutive). Une co-tutelle suffit. Si votre organisme est éligible mais pas reconnu par ProConnect, faites une demande sur [DataPass](https://datapass.api.gouv.fr/formulaires/produits_dinum/demande/nouveau). Voir [Accès et éligibilité](../prise-en-main/acces-et-eligibilite.md#comment-savoir-si-je-releve-de-letat).
 
 </details>
 
 <details>
 
-<summary><strong>Pourquoi mon appel API est bloqué par la politique CORS ?</strong></summary>
+<summary><strong>Albert API est-il payant ?</strong></summary>
 
-Albert API ne renvoie pas l'en-tête `Access-Control-Allow-Origin` dans ses réponses car l'API n'est pas destinée à être appelée depuis un navigateur.
-
-Nous n'activons volontairement pas CORS sur cette API. L'API est destinée à être consommée par des applications serveur, où la clef d'authentification peut être conservée de manière sécurisée. Autoriser les appels depuis un navigateur encouragerait l'exposition de jetons d'API dans du code JavaScript, ce qui constitue une mauvaise pratique de sécurité. Les applications web doivent appeler cette API via leur propre backend, qui est responsable de protéger les identifiants d'accès.
+Non. Albert API est gratuit pour les administrations éligibles, dans la limite des quotas de leur niveau d'accès. Les [administrations partenaires](../prise-en-main/acces-et-eligibilite.md#administrations-partenaires) cofinancent l'infrastructure en échange d'un niveau de service supérieur.
 
 </details>
 
 <details>
 
-<summary><strong>Pourquoi l'API renvoi une erreur 503 « Model is too busy » ?</strong></summary>
+<summary><strong>Mes élèves ou mes étudiants peuvent-ils utiliser Albert API ?</strong></summary>
 
-Lorsque le modèle moteur est saturé, c'est-à-dire qu'il reçoit trop de requête, les endpoints concernés peuvent répondre une erreur **503** **« Model is too busy »**.
-
-Cette situation est temporaire. Pour prévenir ce problème en production nous vous recommandons de mettre en place une balance automatique de vos requête (fallback) vers un autre modèle. Pour vous aidez, Albert API met à disposition un endpoint `GET /health/models` pour surveiller l'état de chaque modèle (voir [API reference - Health](/broken/pages/3ce35942a3fcb3d9b1ca55463769ecf741eb9a23#get-health-models)).
+Ils ne peuvent pas avoir de compte. Un enseignant peut en revanche construire un outil qui utilise Albert API et le proposer à ses élèves, sans leur confier la clé. Voir [Élèves et étudiants](../prise-en-main/acces-et-eligibilite.md#eleves-et-etudiants).
 
 </details>
+
+<details>
+
+<summary><strong>Je n'arrive pas à me connecter avec ProConnect</strong></summary>
+
+Bouton absent, code de vérification non reçu, clés disparues après la migration : voir [Connexion et compte](../compte-and-usage/connexion-et-compte.md).
+
+</details>
+
+<details>
+
+<summary><strong>Faut-il utiliser un compte nominatif ou un compte de service en production ?</strong></summary>
+
+Un compte nominatif est à privilégier. Un compte de service est possible si votre fournisseur d'identité accepte les adresses fonctionnelles dans ProConnect. Voir [Connexion et compte](../compte-and-usage/connexion-et-compte.md#compte-nominatif-ou-compte-de-service).
+
+</details>
+
+## Clés et quotas
 
 <details>
 
@@ -108,15 +85,25 @@ Non, il est impossible d'obtenir une clef d'API sans expiration pour des raisons
 
 <details>
 
-<summary><strong>Pourquoi le playground m'affiche une erreur "removeChild" ?</strong></summary>
+<summary><strong>J'ai perdu ma clé, ou elle a fuité</strong></summary>
 
-Si vous rencontrez l'erreur si dessous en vous connectant au playground d'Albert API, cette erreur est due à un bug dans le code JavaScript de votre navigateur.
+Une clé n'est affichée qu'une fois : créez-en une nouvelle et révoquez l'ancienne. En cas de fuite, révoquez-la immédiatement. Voir [Connexion et compte](../compte-and-usage/connexion-et-compte.md#jai-perdu-ma-cle).
 
-<figure><img src="../.gitbook/assets/screenshots/playground-removechild-error.png" alt=""><figcaption></figcaption></figure>
+</details>
 
-Elle se produit lorsque le navigateur cherche à traduire la page web. Pour corriger cette erreur, vous devez désactiver les extensions de traduction qui sont actives dans votre navigateur.
+<details>
 
-Si cela ne suffit pas, vous pouvez contacter le support en vous rendant sur la page [Support](support.md).
+<summary><strong>Comment augmenter mes quotas ?</strong></summary>
+
+Les quotas supérieurs sont accordés **projet par projet**, pour faire passer un service en production : formulaire puis email. Des hausses temporaires sont possibles pour une formation ou un traitement ponctuel. Voir [Demander plus de quotas](../compte-and-usage/quotas.md#demander-plus-de-quotas).
+
+</details>
+
+<details>
+
+<summary><strong>Mon organisme est-il partenaire ?</strong></summary>
+
+Rapprochez-vous de votre DSI ou de votre ministère de tutelle. Dans l'enseignement supérieur et la recherche, le partenariat se décide établissement par établissement. Voir [Administrations partenaires](../prise-en-main/acces-et-eligibilite.md#administrations-partenaires).
 
 </details>
 
@@ -141,6 +128,123 @@ Vous pouvez tester ce tokenizer sur des textes sur [ce simulateur](https://tikto
 
 </details>
 
+## Erreurs
+
+<details>
+
+<summary><strong>Pourquoi l'API renvoie une erreur 429 ?</strong></summary>
+
+Vous avez atteint une de vos limites (requêtes ou tokens, par minute ou par jour). Toutes vos clés partagent les mêmes quotas, calculés sur des fenêtres glissantes. Voir [Dépassement de limites](../compte-and-usage/quotas.md#depassement-de-limites).
+
+</details>
+
+<details>
+
+<summary><strong>Pourquoi l'API renvoie une erreur 503 « Model is too busy » ?</strong></summary>
+
+Lorsque le modèle moteur est saturé, c'est-à-dire qu'il reçoit trop de requête, les endpoints concernés peuvent répondre une erreur **503** **« Model is too busy »**.
+
+Cette situation est temporaire. Pour prévenir ce problème en production nous vous recommandons de mettre en place une bascule automatique de vos requêtes (fallback) vers un autre modèle. Pour vous aider, Albert API met à disposition un endpoint `GET /health/models` pour surveiller l'état de chaque modèle (voir l'[API reference](../api-reference/liste-des-endpoint/README.md)). Vous pouvez aussi suivre la [page de statut](https://albert.status.etalab.gouv.fr/).
+
+</details>
+
+<details>
+
+<summary><strong>Pourquoi le playground m'affiche une erreur "removeChild" ?</strong></summary>
+
+Si vous rencontrez l'erreur si dessous en vous connectant au playground d'Albert API, cette erreur est due à un bug dans le code JavaScript de votre navigateur.
+
+<figure><img src="../.gitbook/assets/screenshots/playground-removechild-error.png" alt=""><figcaption></figcaption></figure>
+
+Elle se produit lorsque le navigateur cherche à traduire la page web. Pour corriger cette erreur, vous devez désactiver les extensions de traduction qui sont actives dans votre navigateur.
+
+Si cela ne suffit pas, vous pouvez contacter le support en vous rendant sur la page [Support](support.md).
+
+</details>
+
+<details>
+
+<summary><strong>Quelle est la durée maximale d'une requête ?</strong></summary>
+
+La durée maximale d'une requête sur Albert API est de 4 minutes. Au-delà, la requête est interrompue pour dépassement du délai d'attente (_timeout_).
+
+</details>
+
+## Intégration et réseau
+
+<details>
+
+<summary><strong>Pourquoi mon appel API est bloqué par la politique CORS ?</strong></summary>
+
+Albert API ne renvoie pas l'en-tête `Access-Control-Allow-Origin` dans ses réponses car l'API n'est pas destinée à être appelée depuis un navigateur.
+
+Nous n'activons volontairement pas CORS sur cette API. L'API est destinée à être consommée par des applications serveur, où la clef d'authentification peut être conservée de manière sécurisée. Autoriser les appels depuis un navigateur encouragerait l'exposition de jetons d'API dans du code JavaScript, ce qui constitue une mauvaise pratique de sécurité. Les applications web doivent appeler cette API via leur propre backend, qui est responsable de protéger les identifiants d'accès.
+
+Solutions possibles :
+
+* un petit backend (ou une fonction _serverless_) qui garde la clé et relaie les appels ;
+* un outil d'automatisation côté serveur comme n8n ;
+* pour un site statique (GitLab Pages, forge…), il faut ajouter un de ces relais : la clé ne doit jamais se trouver dans le code envoyé au navigateur.
+
+</details>
+
+<details>
+
+<summary><strong>Puis-je utiliser Albert API avec n8n, OpenWebUI, LibreChat, Nextcloud… ?</strong></summary>
+
+Oui, avec tout outil compatible OpenAI qui permet de configurer une URL de base et une clé :
+
+* URL de base : `https://albert.api.etalab.gouv.fr/v1`
+* Clé : votre clé Albert API
+
+La clé doit rester côté serveur. Pour un outil partagé entre plusieurs agents, demandez des quotas adaptés au projet (voir [Quotas et limites](../compte-and-usage/quotas.md)). Pour les outils de code (OpenCode, Cline, Kilo Code…), voir [Coder avec Albert API](../guides/code.md).
+
+</details>
+
+<details>
+
+<summary><strong>Albert API propose-t-il une interface de chat ?</strong></summary>
+
+Non. Le playground permet de créer des clés et de tester les modèles, pas de travailler au quotidien. Pour un assistant conversationnel, utilisez l'[Assistant IA](https://assistant.numerique.gouv.fr/), ou développez votre propre interface avec Albert API.
+
+</details>
+
+<details>
+
+<summary><strong>Albert API est-il accessible depuis le RIE ?</strong></summary>
+
+Albert API est accessible depuis [internet](https://albert.api.etalab.gouv.fr). Si votre poste ou votre serveur passe par le RIE ou par un proxy d'administration, celui-ci doit autoriser le domaine `albert.api.etalab.gouv.fr` : voyez avec votre DSI. Suivez le [changelog](changelog.md) pour les évolutions.
+
+</details>
+
+## Modèles
+
+<details>
+
+<summary><strong>Pourquoi tel modèle n'est-il pas disponible ?</strong></summary>
+
+La capacité de calcul est limitée et le catalogue est mis à jour environ une fois par trimestre. Les suggestions sont étudiées à chaque mise à jour. Voir [Mises à jour du catalogue](../modeles/available-models.md#mises-a-jour-du-catalogue).
+
+</details>
+
+<details>
+
+<summary><strong>Albert API peut-il chercher sur le web ou générer des images ?</strong></summary>
+
+Non. Albert API ne propose ni recherche web, ni génération d'images, ni synthèse vocale. Voir [Choisir un modèle](../modeles/available-models.md#choisir-un-modele).
+
+</details>
+
+## Sécurité et conformité
+
+<details>
+
+<summary><strong>Puis-je envoyer des données sensibles ?</strong></summary>
+
+Oui pour les données sensibles au sens de la loi SREN, non pour les informations classifiées ou Diffusion Restreinte. Voir [Sécurité des données](security.md#questions-frequentes).
+
+</details>
+
 <details>
 
 <summary><strong>Est-ce que je peux utiliser Albert API avec des données de santé ?</strong></summary>
@@ -155,28 +259,8 @@ Toutefois, en tant qu'utilisateur d'Albert API, vous pouvez être dans l'obligat
 
 <details>
 
-<summary><strong>Albert API est-il accessible depuis le RIE ?</strong></summary>
+<summary><strong>Comment connaître l'impact environnemental de mes requêtes ?</strong></summary>
 
-Actuellement Albert API est uniquement accessible depuis [internet](https://albert.api.etalab.gouv.fr). Nous travaillons à rendre l'API accessible également depuis le Réseau interministériel de l'État (RIE) prochainement. Suivez le [changelog](changelog.md) pour vous tenir informé. 
-
-</details>
-
-<details>
-
-<summary><strong>Faut-il utiliser un compte nominatif ou un compte de service en production ?</strong></summary>
-
-Pour des raisons de traçabilité et de sécurité, l'utilisation d'un compte nominatif est à privilégier, y compris en production.
-
-Nous prévoyons de permettre prochainement le partage de clés API entre plusieurs comptes nominatifs, afin d'éviter le recours à des comptes de service.
-
-Dans l'attente de cette fonctionnalité, si vous avez besoin d'un compte de service, vous pouvez créer une adresse e-mail dédiée et l'utiliser pour vous connecter à Albert API via ProConnect. Vous pouvez consulter le [changelog](changelog.md) pour vous tenir informé des évolutions de la plateforme.
-
-</details>
-
-<details>
-
-<summary><strong>Quelle est la durée maximale d'une requête ?</strong></summary>
-
-La durée maximale d'une requête sur Albert API est de 4 minutes. Au-delà, la requête est interrompue pour dépassement du délai d'attente (_timeout_).
+L'endpoint `GET /v1/usage` renvoie, jour par jour, une estimation de l'énergie consommée et des émissions de gaz à effet de serre de votre compte (méthodologie EcoLogits). Voir [Usage et facturation](../compte-and-usage/usage.md).
 
 </details>

@@ -272,5 +272,5 @@ console.log(r.choices[0].message.content);
 
 {% hint style="warning" %}
 ⚠️ À vérifier — Champs additionnels exacts et valeurs par défaut : se référer au schéma `CreateChatCompletion` dans la page de l’endpoint Chat :
-[page de l’endpoint Chat](https://doc.incubateur.net/alliance/albert-api/api-reference/liste-des-endpoint/chat)
+[page de l’endpoint Chat](https://guides.ia.numerique.gouv.fr/albert-api/api-reference/liste-des-endpoint/chat)
 {% endhint %}

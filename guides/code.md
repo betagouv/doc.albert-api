@@ -294,3 +294,52 @@ Albert API ne répond pas sur ces endpoints :
 * `POST /v1/completions`, le format historique utilisé pour l'autocomplétion
 
 Ces outils ne peuvent donc pas être branchés directement sur Albert API. llm-proxy (voir la section Pi ci-dessus) expose ces formats en local et les traduit vers Albert API. Le dépot de llm-proxy contient un guide par outil.
+
+## Dépannage
+
+<details>
+
+<summary><strong>Erreur 401 : clé refusée</strong></summary>
+
+* Vérifiez que la clé n'est pas expirée ni révoquée, sur la page _API Keys_ du [playground](https://albert.playground.etalab.gouv.fr/).
+* Si votre configuration contient `$ALBERT_API_KEY` ou `{env:ALBERT_API_KEY}`, vérifiez que la variable d'environnement est bien définie **dans le terminal qui lance l'outil**. Certains outils ne remplacent pas les variables dans leur fichier de configuration et envoient le texte tel quel.
+
+</details>
+
+<details>
+
+<summary><strong>Erreur 429 au bout de quelques minutes</strong></summary>
+
+Un agent de code renvoie tout le contexte (fichiers, historique) à chaque étape : il consomme vite votre limite de **tokens par minute** (TPM). Réduisez le nombre d'agents en parallèle, limitez les fichiers ajoutés au contexte et vérifiez vos limites avec `GET /v1/limits` (voir [Quotas et limites](../compte-and-usage/quotas.md)). Les quotas d'expérimentation sont faits pour le développement : ils ne sont pas relevés à titre individuel.
+
+</details>
+
+<details>
+
+<summary><strong>L'agent n'appelle pas ses outils, ou boucle</strong></summary>
+
+* Essayez `gpt-oss-120b`, le modèle le plus fiable pour les appels d'outils.
+* Si l'outil le permet, laissez `tool_choice` sur `auto`.
+* Si les appels d'outils arrivent mal formés, désactivez le streaming.
+
+</details>
+
+<details>
+
+<summary><strong>Réponses lentes ou erreurs 503</strong></summary>
+
+Le modèle est saturé, ce qui arrive souvent avec les modèles de code très demandés. Réessayez plus tard ou configurez un modèle de repli. Suivez l'état des modèles sur la [page de statut](https://albert.status.etalab.gouv.fr/).
+
+</details>
+
+<details>
+
+<summary><strong>Erreur de connexion depuis le réseau de mon administration</strong></summary>
+
+Un proxy ou un pare-feu bloque peut-être `albert.api.etalab.gouv.fr`. Configurez la variable `HTTPS_PROXY` de votre terminal ou demandez à votre DSI d'autoriser ce domaine.
+
+</details>
+
+{% hint style="success" icon="sparkles" %}
+Votre outil n'est pas listé ? Demandez à l'[assistant IA de cette documentation](https://guides.ia.numerique.gouv.fr/albert-api?ask=Comment%20configurer%20mon%20outil%20de%20code%20avec%20Albert%20API%20%3F) : il connaît les configurations de cette page.
+{% endhint %}

@@ -14,7 +14,11 @@ Le champ **`tools`** est une liste d’objets. Chaque outil de type fonction com
 * une **description** ;
 * des **paramètres** au format JSON Schema (`parameters`) décrivant les arguments attendus.
 
-Le détail des schémas suit la convention **Chat Completions** OpenAI. Consultez le schéma `CreateChatCompletion` dans la [page de l’endpoint Chat](https://doc.incubateur.net/alliance/albert-api/api-reference/liste-des-endpoint/chat).
+Le détail des schémas suit la convention **Chat Completions** OpenAI. Consultez le schéma `CreateChatCompletion` dans la [page de l’endpoint Chat](https://guides.ia.numerique.gouv.fr/albert-api/api-reference/liste-des-endpoint/chat).
+
+{% hint style="info" %}
+Tous les modèles ne gèrent pas les appels d'outils avec la même fiabilité. `gpt-oss-120b` (`openweight-large`) est le plus fiable pour les enchaînements d'outils. Si les appels d'outils arrivent mal formés en streaming, essayez sans `stream`.
+{% endhint %}
 
 ## `tool_choice`
 

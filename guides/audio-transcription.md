@@ -7,7 +7,13 @@ L’endpoint **`POST /v1/audio/transcriptions`** transcrit un fichier audio via 
 
 ## Transcrire un fichier audio
 
-Le endpoint `/v1/audio/transcriptions` supporte les fichiers `mp3` et `wav` jusqu'à 20 Mb par fichier. 
+Le endpoint `/v1/audio/transcriptions` supporte les fichiers `mp3` et `wav` jusqu'à 20 Mo par fichier. Pour un enregistrement plus long, découpez-le en plusieurs fichiers.
+
+{% hint style="info" %}
+Avec Whisper, le paramètre `language` impose la **langue de sortie** : si vous indiquez `fr` pour un audio en anglais, le texte sera traduit en français. Pour une transcription fidèle, indiquez la langue parlée ou omettez le paramètre.
+{% endhint %}
+
+Albert API est une API : pour transcrire des réunions sans développer, utilisez plutôt [Transcripts](https://transcripts.numerique.gouv.fr/).
 
 Pour plus d'information sur les paramètres du endpoint, voir la page [API reference - Audio](https://guides.ia.numerique.gouv.fr/albert-api/api-reference/liste-des-endpoint/audio).
 

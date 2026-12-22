@@ -23,6 +23,15 @@ Un vector store est une base de données qui permet de stocker des documents tex
 
 Les collections sont des espaces de stockage dans ce *vector store*. Elles sont utilisées pour organiser les fichiers qui sont importés par l'API. Ces fichiers sont convertis en documents, contenant le texte extrait. Ces documents sont alors découpés en chunks et convertis en vecteurs à l'aide d'un modèle d'embeddings. Ces vecteurs ainsi que le texte qui a été vectorisé sont enregistrés dans la base de données vectorielle.
 
+{% hint style="warning" %}
+**Bon à savoir avant de vous lancer**
+
+* Le RAG d'Albert API est une **fonctionnalité de découverte**, pensée pour les administrations qui n'ont pas leur propre hébergement. Pour un usage avancé, hébergez votre propre base vectorielle et utilisez Albert API pour les embeddings, le reranking et la génération.
+* Formats acceptés : `PDF`, `TXT`, `HTML` et `Markdown`, jusqu'à 20 Mo par fichier. Les fichiers Word ou Excel doivent d'abord être convertis.
+* L'espace de stockage est limité par compte.
+* Les documents versés sont **stockés** : ils ne relèvent pas de l'engagement de non-conservation de l'inférence (voir [Sécurité des données](../ressources/security.md)).
+{% endhint %}
+
 L'intégration se déroule donc en 3 phases :
 - **File** : fichier original (non stocké)
 - **Document** : texte extrait d'un fichier
@@ -347,7 +356,7 @@ const searchResults = await search.json();
 {% endtab %}
 {% endtabs %}
 
-Il est aussi possible de dissocier la recherche du chat. Cela permet davantage de contrôle sur les chunks sélectionnés (filtrage, scoring, [rerank](https://doc.incubateur.net/alliance/albert-api/guides/reranking), etc.).
+Il est aussi possible de dissocier la recherche du chat. Cela permet davantage de contrôle sur les chunks sélectionnés (filtrage, scoring, [rerank](https://guides.ia.numerique.gouv.fr/albert-api/guides/reranking), etc.).
 
 1. **Recherche** — `POST /v1/search` avec `query`, `collection_ids`, `method`, `limit`, etc.
 2. **Prompt** — concaténation des `chunk.content` renvoyés pour construire le contexte.

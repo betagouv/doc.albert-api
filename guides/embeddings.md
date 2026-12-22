@@ -12,7 +12,7 @@ Albert API expose l'endpoint **`POST /v1/embeddings`**, compatible avec le forma
 
 `bge-m3` (`openweight-embeddings`) est le seul modèle d'embeddings disponible sur Albert API. Utilisez-le pour vectoriser du texte.
 
-Pour des contenus visuels, transformez d'abord les images en texte avec un LLM multimodal, puis vectorisez ce texte avec `openweight-embeddings` (voir [Vectorisation d'images](#vectorisation-d-images)).
+Pour des contenus visuels, transformez d'abord les images en texte avec un LLM multimodal, puis vectorisez ce texte avec `openweight-embeddings` (voir [Vectorisation d'images](#vectorisation-dimages)).
 
 En savoir plus sur [la page des modèles disponibles](../modeles/available-models.md).
 {% endhint %}

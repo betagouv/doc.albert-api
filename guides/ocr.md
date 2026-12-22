@@ -24,16 +24,16 @@ Par défaut, utilisez `/v1/chat/completions` avec `openweight-ocr` : c'est le mo
 Si vous avez accès à `mistral-ocr-4-1-1` et que vous avez besoin de la pipeline d'OCR complète de Mistral AI (extraction fidèle et structurée du texte d'un document entier, annotations, etc.), utilisez `/v1/ocr`, notamment pour l'intégrer ensuite dans un pipeline de [RAG](rag.md).
 {% endhint %}
 
-Pour connaître les modèles compatibles avec ces endpoints, voir [notre documentation dédiées aux modèles disponibles](../modeles/available-models.md).
+Pour connaître les modèles compatibles avec ces endpoints, voir [notre documentation dédiée aux modèles disponibles](../modeles/available-models.md).
 
 ## Méthode 1 (par défaut) : OCR avec l'endpoint `/v1/chat/completions`
 
-Cette méthode s'appuie sur un LLM multimodal capable d'analyser des images (voir la section [Multimodal](chat-completions.md#multimodal-image-texte-via-chat-completions) du guide Chat Completions). Albert API propose **`openweight-ocr`**, un modèle multimodal fine-tuné spécifiquement pour l'OCR, disponible pour tous les utilisateurs par défaut.
+Cette méthode s'appuie sur un LLM multimodal capable d'analyser des images (voir la section [Multimodal](chat-completions.md#multimodal-image--texte-via-chat-completions) du guide Chat Completions). Albert API propose **`openweight-ocr`**, un modèle multimodal fine-tuné spécifiquement pour l'OCR, disponible pour tous les utilisateurs par défaut.
 
 Cette méthode est adaptée si vous voulez, en une seule requête, extraire le texte d'un document **et**, si besoin, en tirer une information (résumé, réponse à une question, etc.).
 
 {% hint style="warning" %}
-Ce endpoint ne prend en entrée que des images. Si vous avez un document PDF, convertissez-le en images (une image par page) avant de l'envoyer à l'endpoint.
+Cet endpoint ne prend en entrée que des images. Si vous avez un document PDF, convertissez-le en images (une image par page) avant de l'envoyer à l'endpoint.
 {% endhint %}
 
 **Exemple de requête :**
@@ -126,7 +126,7 @@ console.log(response.choices[0].message.content);
 {% endtab %}
 {% endtabs %}
 
-{% hint style="tip" %}
+{% hint style="success" %}
 **OCR d'un PDF**
 
 Si votre document est un PDF, convertissez d'abord chaque page à traiter en image avant de l'envoyer à `/v1/chat/completions`. En Python, vous pouvez utiliser `pypdfium2` :
@@ -158,7 +158,7 @@ Conseils :
 ## Méthode 2 (accès restreint) : OCR avec l'endpoint `/v1/ocr`
 
 {% hint style="warning" %}
-⚠️ Cette méthode repose sur **`mistral-ocr-4-1-1`**, modèle **non accessible à l'ensemble des utilisateurs**. Si vous n'y avez pas accès, utilisez plutôt la [Méthode 1](#méthode-1-par-défaut-ocr-avec-lendpoint-v1chatcompletions) avec `openweight-ocr`.
+⚠️ Cette méthode repose sur **`mistral-ocr-4-1-1`**, modèle **non accessible à l'ensemble des utilisateurs**. Si vous n'y avez pas accès, utilisez plutôt la [Méthode 1](#methode-1-par-defaut-ocr-avec-lendpoint-v1-chat-completions) avec `openweight-ocr`.
 {% endhint %}
 
 L'endpoint **`POST /v1/ocr`** reproduit l'endpoint `/v1/ocr` de l'API SaaS de Mistral AI et donne accès à la pipeline complète d'OCR de Mistral AI, hébergée par nos soins (offre Mistral Entreprise on-premise). Il prend en entrée un **document** ou une **image** référencé(e) dans le corps de la requête JSON et retourne, pour chaque page, le texte extrait (au format markdown) ainsi que, selon la configuration, des **annotations**.
@@ -261,7 +261,7 @@ Cette variante est utile lorsque le document n'est pas accessible par une URL pu
 {% tabs %}
 {% tab title="curl" %}
 ```bash
-PDF_BASE64=$(curl -sS "https://www.princexml.com/samples/textbook/somatosensory.pdf" | base64 -w 0)
+PDF_BASE64=$(curl -sS "https://www.princexml.com/samples/textbook/somatosensory.pdf" | base64 | tr -d '\n')
 
 curl -sS "https://albert.api.etalab.gouv.fr/v1/ocr" \
   -H "Authorization: Bearer $ALBERT_API_KEY" \
@@ -270,7 +270,7 @@ curl -sS "https://albert.api.etalab.gouv.fr/v1/ocr" \
     "model": "mistral-ocr-4-1-1",
     "document": {
       "type": "document_url",
-      "document_url": "data:application/pdf;base64,${PDF_BASE64}"
+      "document_url": "data:application/pdf;base64,'"${PDF_BASE64}"'"
     },
     "include_image_base64": true
   }'

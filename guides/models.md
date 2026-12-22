@@ -83,11 +83,10 @@ En pratique, choisissez un modèle selon son champ `type` :
 * `text-generation` : **chat** (`POST /v1/chat/completions`)
 * `text-embeddings-inference` : **embeddings** (`POST /v1/embeddings`)
 * `automatic-speech-recognition` : **audio** (`POST /v1/audio/transcriptions`)
-* `image-to-text` ou variantes `*ocr*` : **OCR** (`POST /v1/ocr`)
+* `image-to-text` : **OCR** (`POST /v1/ocr`, `mistral-ocr-4-1-1`)
 
-{% hint style="warning" %}
-⚠️ À vérifier — Le mapping exact entre `type` et les endpoints dépend de la configuration de votre instance. Utilisez la liste des modèles et vérifiez le comportement sur votre environnement.
-{% endhint %}
+Les modèles qui analysent des images, y compris `lightonocr-3-4b`, sont de type `text-generation` et s'utilisent avec `POST /v1/chat/completions`.
+
 
 ## Vue catalogue (site officiel)
 
@@ -95,7 +94,7 @@ Pour une vue “humaine” des modèles (familles, licences, aliases), vous pouv
 
 [Catalogue des modèles](https://ia.numerique.gouv.fr/outils-ia/albert-api/mod%C3%A8les/)
 
-Le site précise que les modèles proviennent de tiers (ex. Mistral, Meta) mais sont **hébergés sur nos serveurs** : aucune de vos données n’est envoyée à ces fournisseurs de modèles.
+Le site précise que les modèles proviennent de tiers (ex. Mistral, Google, OpenAI) mais sont **hébergés sur nos serveurs** : aucune de vos données n’est envoyée à ces fournisseurs de modèles.
 
 ## Détail d’un modèle (`GET /v1/models/{model}`)
 

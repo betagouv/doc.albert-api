@@ -76,7 +76,6 @@ Une fonctionnalité de clés rattachées à un projet plutôt qu'à une personne
 Toutes les clés d'un compte **partagent les mêmes quotas** (voir [Quotas et limites](quotas.md)). Si un collègue ou un script consomme beaucoup avec une de vos clés, toutes vos autres clés seront bloquées en même temps.
 
 * Créez une clé par application et par environnement, avec un nom explicite : vous pourrez en révoquer une sans casser les autres.
-* Pour une application en production, utilisez si possible un compte distinct de votre compte de développement.
 * Pour qu'un collègue développe, il crée son propre compte plutôt que d'utiliser votre clé.
 
 </details>
@@ -99,7 +98,7 @@ Vos clés, elles, **restent actives jusqu'à leur date d'expiration**, sauf rév
 
 <summary><strong>J'ai perdu ma clé</strong></summary>
 
-Une clé n'est affichée qu'une seule fois, à sa création : nous ne pouvons pas la retrouver. Créez-en une nouvelle sur la page _API Keys_ du playground et révoquez l'ancienne (voir [Clefs API](api-keys.md)).
+Une clé n'est affichée qu'une seule fois, à sa création : nous ne pouvons pas la retrouver. Créez-en une nouvelle sur la page _API Keys_ du playground et révoquez l'ancienne (voir [Clés API](api-keys.md)).
 
 </details>
 

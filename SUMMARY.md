@@ -43,7 +43,7 @@
 ## Compte & usage
 
 * [Connexion et compte](compte-and-usage/connexion-et-compte.md)
-* [Clefs API](compte-and-usage/api-keys.md)
+* [Clés API](compte-and-usage/api-keys.md)
 * [Quotas et limites](compte-and-usage/quotas.md)
 * [Usage et facturation](compte-and-usage/usage.md)
 

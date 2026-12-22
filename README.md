@@ -4,26 +4,26 @@ icon: stars
 
 # Qu'est-ce qu'Albert API ?
 
-Albert API permet aux applications et agents d’appeler des modèles de **génération de texte**, d’**embeddings**, de **classification** (rerank), de **reconnaissance vocale**, d’**OCR** et des services de **recherche** sur des corpus indexés, via des routes et des schémas calqués sur l’**API OpenAI** là où c’est pertinent.
+Albert API permet aux applications et agents d’appeler des modèles de **génération de texte**, d’**embeddings**, de **reranking**, de **reconnaissance vocale**, d’**OCR** et des services de **recherche** sur des corpus indexés, via des routes et des schémas calqués sur l’**API OpenAI** là où c’est pertinent.
 
 ## À qui s’adresse cette documentation
 
 Cette documentation vise les **développeurs et développeuses** qui intègrent l’API dans un produit ou un script : authentification, choix de modèles, appels HTTP et bonnes pratiques opérationnelles (quotas, erreurs, retries).
 
 {% hint style="info" %}
-Vous cherchez un assistant conversationnel prêt à l'emploi ? Utilisez l'[Assistant IA](https://assistant.numerique.gouv.fr/). Pour transcrire des réunions, utilisez [Transcripts](https://transcripts.numerique.gouv.fr/). Albert API est l'API sur laquelle ce type d'outils peut être construit.
+Vous cherchez un assistant conversationnel prêt à l'emploi ? Utilisez [L'Assistant](https://assistant.numerique.gouv.fr/). Pour transcrire des réunions, utilisez [Transcripts](https://transcripts.numerique.gouv.fr/). Albert API est l'API sur laquelle ce type d'outils peut être construit.
 {% endhint %}
 
 ## URL et spécification
 
-* **URL de base :** `https://albert.api.etalab.gouv.fr`
+* **URL de base :** `https://albert.api.etalab.gouv.fr/v1`
 * **OpenAPI 3.1 :** [Référence OpenAPI interactive et schémas](api-reference/liste-des-endpoint/README.md)
 
 ## Prochaines étapes
 
 1. [Accès et éligibilité](prise-en-main/acces-et-eligibilite.md) — qui peut utiliser Albert API.
 2. [Démarrage rapide](prise-en-main/quickstart.md) — premier appel `POST /v1/chat/completions`.
-3. [Clefs API](compte-and-usage/api-keys.md) — en-tête Bearer, expiration et révocation des clefs.
+3. [Clés API](compte-and-usage/api-keys.md) — en-tête Bearer, expiration et révocation des clés.
 4. [Guides](guides/chat-completions.md) — paramètres avancés, streaming, outils et RAG.
 
 {% hint style="success" icon="sparkles" %}
@@ -61,13 +61,13 @@ Pour aller plus loin : [Chat completions](guides/chat-completions.md), [page de 
 
 ## Statut en production
 
-Pour suivre le statut opérationnel de l’API (quand publié), voir :
+Pour suivre le statut opérationnel de l’API, voir :
 
 [Statut en production](https://ia.numerique.gouv.fr/outils-ia/albert-api/statuts-de-lapi/)
 
 ## Données de santé
 
-[Aucune donnée de santé à caractère personnelle n'est conservée par Albert API](ressources/security.md) : aucun contenu de requête, aucune conversation, aucun entrainement, les données de traces ne permet de déduire des informations sur la santé d'une personne.
+[Aucune donnée de santé à caractère personnel n'est conservée par Albert API](ressources/security.md) : aucun contenu de requête, aucune conversation, aucun entraînement ; les données de trace ne permettent pas de déduire d'informations sur la santé d'une personne.
 
 En conséquence, **Albert API est compatible avec le traitement de données de santé, et ne nécessite pas de certification HDS**.
 

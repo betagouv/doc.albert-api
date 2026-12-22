@@ -9,9 +9,6 @@ L’endpoint **`POST /v1/chat/completions`** est le point d’entrée principal 
 
 Pour **`POST /v1/chat/completions`**, vous devez utiliser un modèle de type **`text-generation`** (voir [Types de modèles](../modeles/model-types.md)).
 
-{% hint style="warning" %}
-⚠️ Les anciens tutoriels mélangaient parfois des modèles `image-text-to-text` / `image-to-text` avec le chat texte. En production, utilisez plutôt ces modèles pour l’OCR ou les endpoints adaptés, et gardez `text-generation` pour le chat standard.
-{% endhint %}
 
 ## Avant de commencer
 
@@ -63,7 +60,7 @@ console.log("Modèle chat trouvé :", model);
 {% endtab %}
 {% endtabs %}
 
-## Unstreamed chat
+## Sans streaming
 
 {% tabs %}
 {% tab title="curl" %}
@@ -173,7 +170,7 @@ Voir aussi le guide [Streaming](streaming.md).
 
 ## Outils et `tool_calls`
 
-Le champ **`tools`** permet forcer le modèle à gérer des fonctions au format JSON Schema. Le mécanisme `tools` / `tool_choice` est décrit dans [Function calling](function-calling.md).
+Le champ **`tools`** permet de déclarer des fonctions, décrites au format JSON Schema, que le modèle peut demander à appeler. Le mécanisme `tools` / `tool_choice` est décrit dans [Function calling](function-calling.md).
 
 ## Multimodal (image + texte) via `chat/completions`
 
@@ -182,7 +179,7 @@ Albert API peut accepter des entrées multimodales via `POST /v1/chat/completion
 * `{"type": "text", "text": "..."}`
 * `{"type": "image_url", "image_url": {"url": "data:image/png;base64,..."}}`
 
-Choisissez un modèle dont le `type` est généralement **`image-text-to-text`** (ou `image-to-text` selon l’instance).
+Choisissez un modèle qui accepte les images, par exemple `gemma-4-31b-it` (`openweight-medium`) ou `ministral-3-8b-instruct-2512` (`openweight-small`). Les entrées acceptées sont indiquées sur la fiche de chaque modèle, page [Modèles disponibles](../modeles/available-models.md).
 
 {% tabs %}
 {% tab title="curl" %}
@@ -271,6 +268,6 @@ console.log(r.choices[0].message.content);
 {% endtabs %}
 
 {% hint style="warning" %}
-⚠️ À vérifier — Champs additionnels exacts et valeurs par défaut : se référer au schéma `CreateChatCompletion` dans la page de l’endpoint Chat :
+Pour la liste complète des champs et leurs valeurs par défaut, consultez le schéma `CreateChatCompletion` dans la page de l’endpoint Chat :
 [page de l’endpoint Chat](https://guides.ia.numerique.gouv.fr/albert-api/api-reference/liste-des-endpoint/chat)
 {% endhint %}

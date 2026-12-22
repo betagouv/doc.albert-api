@@ -7,11 +7,35 @@ icon: clock-rotate-left
 
 ## Référence de version
 
-La **version d'Albert API** exposée sur `https://albert.api.etalab.gouv.fr/openapi.json` figure dans le champ `info.version` du document (par exemple `0.4.x` selon les déploiements). C’est la **source de vérité** pour les routes et schémas disponibles sur un environnement donné.
+La **version d'Albert API** exposée sur `https://albert.api.etalab.gouv.fr/openapi.json` figure dans le champ `info.version` du document (par exemple `0.9.x`). C’est la **source de vérité** pour les routes et schémas disponibles sur un environnement donné.
 
 ***
 
 ## Versions
+
+<details>
+
+<summary><strong>Mise à jour du catalogue de modèles — 1er décembre 2026</strong></summary>
+
+<mark style="color:red;">**Date : 1er décembre 2026**</mark>
+
+#### ✅ Fin des expérimentations
+
+* `gemma-4-31b-it` devient le modèle stable derrière l'alias `openweight-medium`.
+* `deepseek-v4-flash` est disponible **provisoirement** derrière l'alias `openweight-code`. Son accès sera progressivement restreint aux administrations partenaires ; les utilisateurs seront prévenus avant le retrait de l'alias.
+
+#### 🗑️ Modèles retirés
+
+| Modèle retiré | Remplacé par |
+| --- | --- |
+| `qwen3-coder-30b-a3b-instruct` | `deepseek-v4-flash` via `openweight-code` (provisoire) |
+| `mistral-small-3-2-24b-instruct-2506` | `gemma-4-31b-it` via `openweight-medium` |
+| `lightonocr-2-1b` | `lightonocr-3-4b` via `openweight-ocr` |
+| `qwen3-vl-embedding-8b` | Aucun remplaçant multimodal (alternative texte : `bge-m3`, réindexation nécessaire) |
+
+Détails sur la page [Modèles disponibles](../modeles/available-models.md#experimentation-et-fin-de-vie).
+
+</details>
 
 <details>
 
@@ -27,7 +51,7 @@ Vous pouvez filtrer les clés dans le playground selon leur statut : active, exp
 
 L’outil `search` sur `POST /v1/chat/completions` (`tools: [{"type": "search", ...}]` et `search_results`) est supprimé. Déprécié depuis la version 0.5.0, nous souhaitons revoir en profondeur le RAG sur Albert API durant les prochaines versions.
 
-Si vous utilisiez l'outil `search` dans vos requêtes, vous devez le remplacer par la combinaison de l'usage de `/v1/search` et `/v1/chat/completion` pour un RAG maîtrisé.
+Si vous utilisiez l'outil `search` dans vos requêtes, vous devez le remplacer par la combinaison de l'usage de `/v1/search` et `/v1/chat/completions` pour un RAG maîtrisé.
 
 #### ⏱️ Rate limiting
 
@@ -93,7 +117,7 @@ Nous vous invitons à vérifier les changements ci-dessous et à mettre à jour 
 
 #### **🔐 Connexion au Playground via ProConnect**
 
-Dans un souci d'améliorer la sécurité d'Albert API, la connexion au Playground se fait désormais via ProConnect, le SSO de l'Etat.
+Dans un souci d'améliorer la sécurité d'Albert API, la connexion au Playground se fait désormais via ProConnect, le SSO de l'État.
 
 Vos comptes existants et vos clés d'API sont conservés : aucune action de migration n'est nécessaire.
 
@@ -103,11 +127,11 @@ Si l'accès vous est refusé, rendez-vous sur notre [FAQ](faq.md#pourquoi-mon-co
 
 #### 🎁 Phase de test pour Gemma 4
 
-Un nouveau modèle vient s'ajouter au catalogue des modèles : `gemma-4-31-b-it`. Ce modèle est candidat au remplacement du modèle `openweight-medium` durant du phase de test allant jusqu'au 1er décembre 2026.
+Un nouveau modèle vient s'ajouter au catalogue des modèles : `gemma-4-31b-it`. Ce modèle est candidat au remplacement du modèle `openweight-medium` durant une phase de test allant jusqu'au 1er décembre 2026.
 
 Nous attendons vos retours sur ce nouveau modèle. Vous retrouvez toutes les spécifications techniques de ce modèle dans notre [documentation](../modeles/available-models.md#gemma-4-31b-it).
 
-**Retrouvez le calendrier des migrations de modèle dans notre documentation** [**ici**](../modeles/available-models.md#calendrier-des-migrations)**.**
+**Retrouvez le calendrier des migrations de modèle dans notre documentation** [**ici**](../modeles/available-models.md#experimentation-et-fin-de-vie)**.**
 
 </details>
 
@@ -159,11 +183,10 @@ Nous vous invitons à vérifier les changements ci-dessous et à mettre à jour 
 * L'endpoint `POST /v1/parse-beta` est supprimé.
 * L'argument `collections` de l'endpoint `POST /v1/search` est remplacé par `collection_ids`.
 * L'argument `search` de l'endpoint `POST /v1/chat/completions` est supprimé au profit de l'outil `search`, à utiliser via le champ `tools`.
-* L'argument `prompt` de l'endpoint `POST /v1/search` est remplacé par `query` et l'argument `collections` par `collections`
-* L'argument `collections` de l'endpoint `POST /v1/search` est remplacé supprimé par `collection_ids`.
+* L'argument `prompt` de l'endpoint `POST /v1/search` est remplacé par `query`.
 
-#### 📦 Fonctionnalité dépréciées
+#### 📦 Fonctionnalités dépréciées
 
-* Le tool `search` de l'endpoint `POST /v1/chat/completions` est déprécié. La fonctionnalité est maintenue pour le moment mais ne fera plus l'objet d'améliorations, elle sera supprimée lors de la version 1.0.0 (Q4 2026). Nous souhaitons privilégier l'usage de la combinaison de l'usage de `/v1/search` et `/v1/chat/completion` pour un RAG maitrisé.
+* Le tool `search` de l'endpoint `POST /v1/chat/completions` est déprécié. La fonctionnalité est maintenue pour le moment mais ne fera plus l'objet d'améliorations, elle sera supprimée lors de la version 1.0.0 (Q4 2026). Nous souhaitons privilégier l'usage de la combinaison de l'usage de `/v1/search` et `/v1/chat/completions` pour un RAG maîtrisé.
 
 </details>

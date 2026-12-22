@@ -39,7 +39,7 @@ Vos retours nous sont précieux pour améliorer les modèles et les recommandati
 
 <summary>bge-m3</summary>
 
-Model d'embeddings de référence pour la vectorisation de texte.
+Modèle d'embeddings de référence pour la vectorisation de texte.
 
 <a href="https://huggingface.co/BAAI/bge-m3" class="button secondary">Model card</a>
 
@@ -132,7 +132,7 @@ Ce modèle extra-européen peut présenter certaines formes de censure des répo
 
 | Tier               | RPM | RPD      | TPM     | TPD      |
 | ------------------ | --- | -------- | ------- | -------- |
-| Expérimentation    | 50  | illimité | 246 000 | illimité |
+| Expérimentation    | 50  | illimité | 256 000 | illimité |
 | Production limitée | 50  | illimité | 256 000 | illimité |
 | Production         | 200 | 1 000 000 | illimité | illimité |
 
@@ -143,9 +143,7 @@ Ce modèle extra-européen peut présenter certaines formes de censure des répo
 {% hint style="info" icon="screwdriver-wrench" %}
 **Comportement du function calling**
 
-Le paramètre `tool_choice` doit être explicitement défini à `auto` dans la requête pour que les appels d'outils fonctionnent avec ce modèle. Sans cela, le modèle n'émet pas de `tool_calls`, même si des `tools` sont fournis.\
-\
-Sans le streaming, modèle renvoie un tool call avec un content non vide. En streaming, les arguments sont fragmentés sur plusieurs chunks SSE, et le finish\_reason: "tool\_calls" arrive dans un chunk distinct qui ne contient plus de tool\_calls.
+Sans le streaming, le modèle renvoie un tool call avec un content non vide. En streaming, les arguments sont fragmentés sur plusieurs chunks SSE, et le finish\_reason: "tool\_calls" arrive dans un chunk distinct qui ne contient plus de tool\_calls.
 {% endhint %}
 
 </details>
@@ -198,7 +196,7 @@ Gemma 4 est un modèle pouvant _raisonner_ (`Thinking`). Pour l'activer, il faut
 
 <summary>gpt-oss-120b</summary>
 
-MoE généraliste de grande taille pour des tâches de complexes.
+MoE généraliste de grande taille pour des tâches complexes.
 
 <a href="https://huggingface.co/openai/gpt-oss-120b" class="button secondary">Model card</a> <a href="https://albert.playground.etalab.gouv.fr" class="button primary">Essayer dans Playground</a>
 
@@ -230,7 +228,7 @@ Les tokens de raisonnement consomment le budget `max_tokens` : prévoyez une mar
 {% hint style="info" icon="screwdriver-wrench" %}
 **Comportement du function calling**
 
-Sans le streaming, modèle renvoie un tool call avec un content vide. En streaming, les arguments sont fragmentés sur plusieurs chunks SSE, et le finish\_reason: "tool\_calls" arrive dans un chunk distinct qui ne contient plus de tool\_calls.
+Sans le streaming, le modèle renvoie un tool call avec un content vide. En streaming, les arguments sont fragmentés sur plusieurs chunks SSE, et le finish\_reason: "tool\_calls" arrive dans un chunk distinct qui ne contient plus de tool\_calls.
 {% endhint %}
 
 </details>
@@ -269,7 +267,7 @@ Modèle multimodal spécialisé pour l'OCR. Il est le modèle de référence pou
 
 <summary>ministral-3-8b-instruct-2512</summary>
 
-Modèle multimodal généraliste de petite taille, idéal pour des tâches simples comme de la classification ou de correction de texte.
+Modèle multimodal généraliste de petite taille, idéal pour des tâches simples comme de la classification ou de la correction de texte.
 
 <a href="https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512" class="button secondary">Model card</a> <a href="https://albert.playground.etalab.gouv.fr" class="button primary">Essayer dans Playground</a>
 
@@ -298,7 +296,7 @@ Modèle multimodal généraliste de petite taille, idéal pour des tâches simpl
 {% hint style="info" icon="screwdriver-wrench" %}
 **Comportement du function calling**
 
-Sans le streaming, modèle renvoie un tool call avec un content vide. En streaming, les arguments sont fragmentés sur plusieurs chunks SSE, et le finish\_reason: "tool\_calls" arrive dans un chunk distinct qui ne contient plus de tool\_calls.
+Sans le streaming, le modèle renvoie un tool call avec un content vide. En streaming, les arguments sont fragmentés sur plusieurs chunks SSE, et le finish\_reason: "tool\_calls" arrive dans un chunk distinct qui ne contient plus de tool\_calls.
 {% endhint %}
 
 </details>
@@ -316,7 +314,7 @@ Modèle dense multimodal pour l'instruction, le raisonnement, le code et l'analy
 | **Nombre de paramètres** | 128B                                                                               |
 | **Type**                 | `image-text-to-text`                                                               |
 | **Licence**              | Modified MIT                                                                       |
-| **Aliases**              | `mistral-medium-2508`, `mistralai/Mistral-Medium-3.5-128`, `mistral-medium-latest` |
+| **Aliases**              | `mistral-medium-2508`, `mistralai/Mistral-Medium-3.5`, `mistral-medium-latest` |
 | **Format d'entrées**     | `text`, `image`                                                                    |
 | **Fenêtre de contexte**  | 262144                                                                             |
 
@@ -380,7 +378,7 @@ Ce modèle est accessible uniquement aux administrations partenaires qui en font
 | **Type**                 | `automatic-speech-recognition`                |
 | **Licence**              | Apache 2.0                                    |
 | **Aliases**              | `openai/whisper-large-v3`, `openweight-audio` |
-| **Fenêtre de contexte**  | Fichier audio jusqu'à 20 MB                   |
+| **Fenêtre de contexte**  | Fichier audio jusqu'à 20 Mo                   |
 
 **Limites d'usage** ([en savoir plus](../compte-and-usage/quotas.md))
 

@@ -9,7 +9,7 @@ L’endpoint **`GET /v1/usage`** retourne l’historique de consommation du comp
 * **`end_time`** (requis) — timestamp Unix de **fin** de la période.
 * **`endpoint`** — filtre optionnel sur un endpoint : `/v1/audio/transcriptions`, `/v1/chat/completions`, `/v1/embeddings`, `/v1/ocr` ou `/v1/rerank`.
 * **`model`** — filtre optionnel sur un modèle, par son nom tel que listé par `GET /v1/models` (les alias ne sont pas reconnus).
-* **`key_id`** — filtre optionnel sur une clef d’API, par son identifiant (voir [Clefs API](api-keys.md)).
+* **`key_id`** — filtre optionnel sur une clé d’API, par son identifiant (voir [Clés API](api-keys.md)).
 * **`offset`**, **`limit`** — pagination des jours renvoyés. Par défaut `offset=0` et `limit=10` ; `limit` vaut au maximum 100.
 
 **Exemple de requête :** consommation de novembre 2026 sur `/v1/chat/completions`

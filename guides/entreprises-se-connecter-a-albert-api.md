@@ -69,10 +69,10 @@ Des outils open source comme OpenCode ou OpenWorker proposent ce paramétrage di
 
 ### Démarche
 
-1. **Prise de contact.** Ecrivez à l'équipe Albert API : albert.api@numerique.gouv.fr. Présentez-y rapidement votre projet, en précisant l'administration cliente concernée. L'équipe vérifie éventuellement avec vous que les prérequis ci-dessus sont remplis.
+1. **Prise de contact.** Écrivez à l'équipe Albert API : albert.api@numerique.gouv.fr. Présentez-y rapidement votre projet, en précisant l'administration cliente concernée. L'équipe vérifie éventuellement avec vous que les prérequis ci-dessus sont remplis.
 2. **Création d'un compte ProConnect.** Créez un compte [ProConnect](https://proconnect.crisp.help/fr/article/comment-creer-un-compte-sur-proconnect-q4h0ci/) pour les personnes qui réaliseront l'intégration. Cette opération peut être réalisée en parallèle de l'étape 1.
 3. **Autorisation de votre domaine.** L'équipe Albert API ajoute le nom de domaine de votre entreprise à sa liste d'autorisation. Vous aurez accès à Albert API pendant une durée définie avec votre interlocuteur.
-4. **Accès au playground.** Vous pourrez ensuite accéder au [playground Albert API](https://albert.playground.etalab.gouv.fr/) pour générer des clés APIs de développement.
+4. **Accès au playground.** Vous pourrez ensuite accéder au [playground Albert API](https://albert.playground.etalab.gouv.fr/) pour générer des clés API de développement.
 5. **Mise en production.** Une fois la solution déployée chez une administration, celle-ci devra créer une clé API via le playground, comme vous l'avez fait. La clé d'intégration n'est pas destinée à un usage en production.
 
 ### Pour aller plus loin

@@ -8,7 +8,7 @@ icon: id-card
 {% hint style="warning" icon="robot" %}
 **Albert API est une API pour les développeurs, pas un assistant conversationnel.** Elle sert à brancher des modèles d'IA dans une application ou un script. Le [playground](https://albert.playground.etalab.gouv.fr/) sert uniquement à créer des clés et à tester les modèles.
 
-* Vous cherchez un assistant de type « ChatGPT » pour votre travail quotidien ? Utilisez l'[Assistant IA de l'État](https://assistant.numerique.gouv.fr/).
+* Vous cherchez un assistant de type « ChatGPT » pour votre travail quotidien ? Utilisez [L'Assistant](https://assistant.numerique.gouv.fr/).
 * Vous voulez transcrire une réunion ? Utilisez [Transcripts](https://transcripts.numerique.gouv.fr/).
 
 Ces outils sont portés par d'autres équipes : l'adresse de support d'Albert API ne peut pas répondre à leur sujet.

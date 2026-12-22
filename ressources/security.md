@@ -87,6 +87,12 @@ Cette homologation couvre l'ensemble de l'inférence : génération de texte, em
 
 L'administration qui déploie un outil utilisant Albert API est responsable de traitement : c'est à elle d'évaluer si une AIPD est nécessaire et de la réaliser, avec son DPO. La DINUM intervient comme sous-traitant (article 28 du RGPD). Un acte de sous-traitance peut être établi avec l'administration qui déploie l'outil, et un atelier technique peut être organisé pour répondre aux questions résiduelles.
 
+Les sous-traitants ultérieurs sont :
+
+* **Outscale** (offre qualifiée SecNumCloud, hébergement en France) : traitement des requêtes, console, métadonnées ;
+* **la DGFiP** (Nubo, en France) : traitement des requêtes, sans rétention de données ;
+* **Brevo** : uniquement pour l'envoi des emails d'actualité sur le produit (évolutions, mises à jour des modèles).
+
 </details>
 
 <details>

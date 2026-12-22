@@ -7,13 +7,13 @@ icon: ranking-star
 Albert API propose un endpoint POST `/v1/rerank` qui permet d'appeler des modèles de reranking. Ces modèles sont particulièrement intéressants pour améliorer votre pipeline de RAG (Retrieval Augmented Generation).
 
 {% hint style="info" %}
-Albert API propose un endpoint POST `/v1/rerank` sur les convention de l'API v2 de Cohere (voir [Cohere API - Reranking](https://docs.cohere.com/reference/rerank)). Cette convention permet de s'intégrer nativement dans la plupart des frameworks de IA générative comme par exemple [OpenWebUI](https://openwebui.com/).
+Albert API propose un endpoint POST `/v1/rerank` selon les conventions de l'API v2 de Cohere (voir [Cohere API - Reranking](https://docs.cohere.com/reference/rerank)). Cette convention permet de s'intégrer nativement dans la plupart des frameworks d'IA générative comme par exemple [OpenWebUI](https://openwebui.com/).
 {% endhint %}
 
 **Dans ce tutoriel nous allons voir :**
 
 * **pourquoi utiliser un modèle de reranking,**
-* **qu'est-ce qu'un modèle reranking**,
+* **qu'est-ce qu'un modèle de reranking**,
 * **quand l'utiliser**
 * **comment l'utiliser.**
 
@@ -46,7 +46,7 @@ Ainsi si certains résultats de recherche sont pertinents, d'autres beaucoup moi
 
 ***
 
-## Qu'est ce que le reranking ?
+## Qu'est-ce que le reranking ?
 
 Le **reranking** utilise un petit modèle puissant pour :
 
@@ -54,12 +54,12 @@ Le **reranking** utilise un petit modèle puissant pour :
 * avec **chaque document trouvé**
 * et produire **un score de pertinence**
 
-Albert API propose un modèle de reranking _**openweight-rerank**_. Pour plus d'informations sur ce modèle, voir les [modèles disponibles](https://ia.numerique.gouv.fr/outils-ia/albert-api/mod%C3%A8les/).
+Albert API propose un modèle de reranking _**openweight-rerank**_. Pour plus d'informations sur ce modèle, voir les [modèles disponibles](../modeles/available-models.md).
 
-Pour connaître quels sont les modèles de reranking disponibles, faites une requête au endpoint `/v1/models` . Parmi ceux retourné, les modèles de reranking ont le type `text-classification`.
+Pour connaître quels sont les modèles de reranking disponibles, faites une requête au endpoint `/v1/models` . Parmi ceux retournés, les modèles de reranking ont le type `text-classification`.
 
 {% hint style="info" %}
-Un modèle de reranking est généralement un modèle de classification de quelques millions de paramètres spécialement entraîné sur des paires questions-documents. Lors de son entrainement le modèle a appris à inférer sur la base de millions d'exemples des patterns permettant d'attribuer un score à la pertinence d'un document vis-à-vis d'une question.
+Un modèle de reranking est généralement un modèle de classification de quelques centaines de millions de paramètres spécialement entraîné sur des paires questions-documents. Lors de son entraînement le modèle a appris à inférer sur la base de millions d'exemples des patterns permettant d'attribuer un score à la pertinence d'un document vis-à-vis d'une question.
 {% endhint %}
 
 ## Quand utiliser le reranking ?
@@ -131,8 +131,8 @@ chunks = [chunk.content for chunk in data.chunk]
 
 C’est pourquoi on ajoute une étape de **reranking**.
 
-{% hint style="tip" %}
-Le reranking est utile quelque soit la méthode de recherche utilisée (sémantique, lexicale, hybride). Attention toutefois, il peut être inutile, voir contre-productif. Voir les [bonnes pratiques](#bonnes-pratiques) pour plus d'informations.
+{% hint style="success" %}
+Le reranking est utile quelle que soit la méthode de recherche utilisée (sémantique, lexicale, hybride). Attention toutefois, il peut être inutile, voire contre-productif. Voir les [bonnes pratiques](#bonnes-pratiques) pour plus d'informations.
 {% endhint %}
 
 ### Étape 2. Reranking
@@ -247,4 +247,4 @@ Les documents trop longs diluent l’information importante et réduisent la pr�
 Le reranking est un outil puissant, mais il ne faut pas l'utiliser à chaque fois. 
 Vous devez déterminer si le reranking est nécessaire pour votre cas d'usage en testant des requêtes sur vos documents. Par exemple, la recherche hybride peut obtenir des scores de pertinence dans certains cas plus précis que le reranking. Dans ce cas, ce dernier va éliminer des documents pertinents.
 
-Comme pour toute technique, il faut tester et mesurer les performances à l'aide d'un processus de d'évaluation.
+Comme pour toute technique, il faut tester et mesurer les performances à l'aide d'un processus d'évaluation.

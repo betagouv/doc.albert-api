@@ -18,7 +18,7 @@ Albert API propose d'interagir avec une base de données vectorielle (*vector st
 
 {% hint style="info" %}
 **Qu'est-ce qu'un vector store ?**
-Un vector store est une base de données qui permet de stocker des documents textes et leur représentation vectorielle (suite de nombres qui représentent les concepts présents dans le document). Pour plus d'informations, rendez-vous sur la section [...] 
+Un vector store est une base de données qui permet de stocker des documents texte et leur représentation vectorielle (suite de nombres qui représentent les concepts présents dans le document). Pour plus d'informations, voir le guide [Embeddings](embeddings.md).
 {% endhint %}
 
 Les collections sont des espaces de stockage dans ce *vector store*. Elles sont utilisées pour organiser les fichiers qui sont importés par l'API. Ces fichiers sont convertis en documents, contenant le texte extrait. Ces documents sont alors découpés en chunks et convertis en vecteurs à l'aide d'un modèle d'embeddings. Ces vecteurs ainsi que le texte qui a été vectorisé sont enregistrés dans la base de données vectorielle.
@@ -26,7 +26,7 @@ Les collections sont des espaces de stockage dans ce *vector store*. Elles sont 
 {% hint style="warning" %}
 **Bon à savoir avant de vous lancer**
 
-* Le RAG d'Albert API est une **fonctionnalité de découverte**, pensée pour les administrations qui n'ont pas leur propre hébergement. Pour un usage avancé, hébergez votre propre base vectorielle et utilisez Albert API pour les embeddings, le reranking et la génération.
+* Le RAG d'Albert API est une **fonctionnalité de découverte**, pensée pour les administrations qui n'ont pas leur propre hébergement. Pour un usage avancé, hébergez votre propre base vectorielle et utilisez Albert API pour les embeddings, le reranking et la génération (voir le [guide de construction d'un assistant conversationnel basé sur du RAG](https://guides.ia.numerique.gouv.fr/guides/guide-de-construction-dun-assistant-conversationnel-base-sur-du-rag)).
 * Formats acceptés : `PDF`, `TXT`, `HTML` et `Markdown`, jusqu'à 20 Mo par fichier. Les fichiers Word ou Excel doivent d'abord être convertis.
 * L'espace de stockage est limité par compte.
 * Les documents versés sont **stockés** : ils ne relèvent pas de l'engagement de non-conservation de l'inférence (voir [Sécurité des données](../ressources/security.md)).
@@ -41,7 +41,7 @@ L'intégration se déroule donc en 3 phases :
 Qu'est-ce qu'un chunk et pourquoi les documents sont découpés en chunks ?
 
 Un chunk est une portion de texte découpée dans un document. Nous sommes contraints de découper le texte car les LLM ont deux limitations :
-- leur fenêtre de contexte est limitée (par exemple 132 000 tokens).
+- leur fenêtre de contexte est limitée (par exemple 131 072 tokens).
 - leur capacité de traitement de longs prompts est limitée. Il arrive souvent que, lorsqu'on envoie un prompt trop long, le LLM ait des difficultés à le comprendre ou à retrouver une information noyée dans le texte.
 
 En conséquence, il est opportun de ne pas envoyer tous les documents en entier au LLM mais de ne lui envoyer que les parties des documents (chunks) qui sont pertinentes pour la question.
@@ -118,7 +118,7 @@ Les collections publiques sont créées et mises à jour régulièrement par l'�
 
 {% endhint %}
 
-## Step 1 Recherche des extraits de textes pertinents par rapport à une question
+## Étape 1 : rechercher des extraits de textes pertinents par rapport à une question
 
 ### Créer une collection privée
 
@@ -236,7 +236,7 @@ const collections = await res.json();
 
 Une fois que vous avez créé une collection, récupérez son ID et utilisez-le pour créer un document. L'ID est retourné lors de la création de la collection ou lors de la consultation des collections.
 
-Pour uploader un fichier, vous pouvez utiliser l'endpoint `/v1/documents` en spécifiant le fichier à uploader et l'ID de la collection. L'endpoint accepte les fichiers de type `PDF`, `TXT`, `HTML` et `MARKDOWN` jusqu'à 20 Mb par fichier.
+Pour uploader un fichier, vous pouvez utiliser l'endpoint `/v1/documents` en spécifiant le fichier à uploader et l'ID de la collection. L'endpoint accepte les fichiers de type `PDF`, `TXT`, `HTML` et `MARKDOWN` jusqu'à 20 Mo par fichier.
 
 Lors de cet appel, l'API va :
 - extraire le texte du fichier
@@ -304,7 +304,7 @@ const documentId = document.id;
 
 ### Rechercher des chunks à partir d'une question
 
-Pour rechercher des chunks à partir d'une question, vous pouvez utiliser l'endpoint `/v1/search`. Il est possible de modifier [la méthode de recherche](#les-différentes-méthodes-de-recherche) ou [les filtres de recherche](#les-filtres-de-recherche).
+Pour rechercher des chunks à partir d'une question, vous pouvez utiliser l'endpoint `/v1/search`. Il est possible de modifier [la méthode de recherche](#les-differentes-methodes-de-recherche) ou [les filtres de recherche](#les-filtres-de-recherche).
 
 **Exemple de requête :**
 
@@ -390,7 +390,7 @@ L'endpoint POST `/v1/search` propose des filtres de recherche configurables avec
 | `document_ids` | Filtre les résultats par document |
 | `metadata_filters` | Filtre les résultats par métadonnées |
 
-## Step 2 Construire un prompt avec le contexte trouvé
+## Étape 2 : construire un prompt avec le contexte trouvé
 
 Une fois les chunks trouvés avec l'endpoint POST `/v1/search`, vous pouvez construire un prompt avec le contexte trouvé.
 
@@ -410,7 +410,7 @@ Réponds uniquement en t'appuyant sur les extraits fournis.
 ... 
 ```
 
-## Step 3 Envoyer le prompt au LLM (`/v1/chat/completions`)
+## Étape 3 : envoyer le prompt au LLM (`/v1/chat/completions`)
 
 À partir du prompt construit à l'étape précédente, vous pouvez envoyer le prompt au LLM en utilisant l'endpoint POST `/v1/chat/completions`.
 

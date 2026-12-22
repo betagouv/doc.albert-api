@@ -17,7 +17,7 @@ Le champ **`tools`** est une liste d’objets. Chaque outil de type fonction com
 Le détail des schémas suit la convention **Chat Completions** OpenAI. Consultez le schéma `CreateChatCompletion` dans la [page de l’endpoint Chat](https://guides.ia.numerique.gouv.fr/albert-api/api-reference/liste-des-endpoint/chat).
 
 {% hint style="info" %}
-Tous les modèles ne gèrent pas les appels d'outils avec la même fiabilité. `gpt-oss-120b` (`openweight-large`) est le plus fiable pour les enchaînements d'outils. Si les appels d'outils arrivent mal formés en streaming, essayez sans `stream`.
+Tous les modèles ne gèrent pas les appels d'outils de la même façon : consultez la fiche du modèle sur la page [Modèles disponibles](../modeles/available-models.md). Si les appels d'outils arrivent mal formés en streaming, essayez sans `stream`.
 {% endhint %}
 
 ## `tool_choice`
@@ -33,9 +33,9 @@ Tous les modèles ne gèrent pas les appels d'outils avec la même fiabilité. `
 2. **Réponse assistant** — peut contenir `tool_calls` avec des `arguments` JSON à parser.
 3. **Exécution** — votre code appelle bases de données, HTTP internes, etc.
 4. **Message `tool`** — vous ajoutez un message avec `role: "tool"`, le `tool_call_id` correspondant et le **résultat** (souvent une chaîne JSON).
-5. **Nouvelle requête** — vous renvoyez toute l’historique mis à jour pour obtenir la réponse finale de l’assistant.
+5. **Nouvelle requête** — vous renvoyez tout l’historique mis à jour pour obtenir la réponse finale de l’assistant.
 
 ## Erreurs et robustesse
 
 * Validez et **sandboxez** les arguments produits par le modèle avant toute action sensible.
-* Limitez la profondeur des enchaînements d’outils pour éviter boucles et surcoûts tokens.
+* Limitez la profondeur des enchaînements d’outils pour éviter les boucles et la surconsommation de tokens.

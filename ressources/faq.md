@@ -13,13 +13,13 @@ icon: comment-question
 
 <details>
 
-<summary><strong>Albert API, l'Assistant IA, Transcripts : quelle différence ?</strong></summary>
+<summary><strong>Albert API, L'Assistant, Transcripts : quelle différence ?</strong></summary>
 
 * **Albert API** est une API pour les développeurs : elle permet de brancher des modèles d'IA dans une application ou un script. Le playground sert seulement à créer des clés et à tester.
-* L'**[Assistant IA](https://assistant.numerique.gouv.fr/)** est un assistant conversationnel prêt à l'emploi pour les agents.
+* **[L'Assistant](https://assistant.numerique.gouv.fr/)** est un assistant conversationnel prêt à l'emploi pour les agents.
 * **[Transcripts](https://transcripts.numerique.gouv.fr/)** transcrit et résume vos réunions.
 
-L'Assistant et Transcripts sont portés par d'autres équipes : l'adresse de support d'Albert API ne peut pas répondre à leur sujet.
+L'Assistant et Transcripts sont portés par d'autres équipes : l'adresse de support d'Albert API ne peut pas répondre à leur sujet. Pour L'Assistant, écrivez à [support-assistant@numerique.gouv.fr](mailto:support-assistant@numerique.gouv.fr).
 
 </details>
 
@@ -77,9 +77,9 @@ Un compte nominatif est à privilégier. Un compte de service est possible si vo
 
 <details>
 
-<summary><strong>Est-ce que je peux avoir une clef d'API sans expiration ?</strong></summary>
+<summary><strong>Est-ce que je peux avoir une clé d'API sans expiration ?</strong></summary>
 
-Non, il est impossible d'obtenir une clef d'API sans expiration pour des raisons de sécurité. Toutes les clefs d'API ont une date d'expiration de maximum 1 an à compter de la date de création. Vous pouvez configurer une clef avec une date d'expiration inférieure à 1 an lors de la création.
+Non, il est impossible d'obtenir une clé d'API sans expiration pour des raisons de sécurité. Toutes les clés d'API ont une date d'expiration de maximum 1 an à compter de la date de création. Vous pouvez configurer une clé avec une date d'expiration inférieure à 1 an lors de la création.
 
 </details>
 
@@ -109,7 +109,7 @@ Rapprochez-vous de votre DSI ou de votre ministère de tutelle. Dans l'enseignem
 
 <details>
 
-<summary><strong>Qu'est ce qu'un token ?</strong></summary>
+<summary><strong>Qu'est-ce qu'un token ?</strong></summary>
 
 Un token est une unité de mesure de la consommation des LLM. Un token correspond à un mot ou une partie de mot.
 
@@ -144,7 +144,7 @@ Vous avez atteint une de vos limites (requêtes ou tokens, par minute ou par jou
 
 Lorsque le modèle moteur est saturé, c'est-à-dire qu'il reçoit trop de requête, les endpoints concernés peuvent répondre une erreur **503** **« Model is too busy »**.
 
-Cette situation est temporaire. Pour prévenir ce problème en production nous vous recommandons de mettre en place une bascule automatique de vos requêtes (fallback) vers un autre modèle. Pour vous aider, Albert API met à disposition un endpoint `GET /health/models` pour surveiller l'état de chaque modèle (voir l'[API reference](../api-reference/liste-des-endpoint/README.md)). Vous pouvez aussi suivre la [page de statut](https://albert.status.etalab.gouv.fr/).
+Cette situation est temporaire. Pour prévenir ce problème en production nous vous recommandons de mettre en place une bascule automatique de vos requêtes (fallback) vers un autre modèle. Pour vous aider, Albert API met à disposition un endpoint `GET /health/models` pour surveiller l'état de chaque modèle (voir l'[API reference](../api-reference/liste-des-endpoint/README.md)). Vous pouvez aussi suivre la [page de statut](https://ia.numerique.gouv.fr/outils-ia/albert-api/statuts-de-lapi/).
 
 </details>
 
@@ -152,7 +152,7 @@ Cette situation est temporaire. Pour prévenir ce problème en production nous v
 
 <summary><strong>Pourquoi le playground m'affiche une erreur "removeChild" ?</strong></summary>
 
-Si vous rencontrez l'erreur si dessous en vous connectant au playground d'Albert API, cette erreur est due à un bug dans le code JavaScript de votre navigateur.
+Si vous rencontrez l'erreur ci-dessous en vous connectant au playground d'Albert API, cette erreur est due à un bug dans le code JavaScript de votre navigateur.
 
 <figure><img src="../.gitbook/assets/screenshots/playground-removechild-error.png" alt=""><figcaption></figcaption></figure>
 
@@ -178,7 +178,7 @@ La durée maximale d'une requête sur Albert API est de 4 minutes. Au-delà, la 
 
 Albert API ne renvoie pas l'en-tête `Access-Control-Allow-Origin` dans ses réponses car l'API n'est pas destinée à être appelée depuis un navigateur.
 
-Nous n'activons volontairement pas CORS sur cette API. L'API est destinée à être consommée par des applications serveur, où la clef d'authentification peut être conservée de manière sécurisée. Autoriser les appels depuis un navigateur encouragerait l'exposition de jetons d'API dans du code JavaScript, ce qui constitue une mauvaise pratique de sécurité. Les applications web doivent appeler cette API via leur propre backend, qui est responsable de protéger les identifiants d'accès.
+Nous n'activons volontairement pas CORS sur cette API. L'API est destinée à être consommée par des applications serveur, où la clé d'authentification peut être conservée de manière sécurisée. Autoriser les appels depuis un navigateur encouragerait l'exposition de jetons d'API dans du code JavaScript, ce qui constitue une mauvaise pratique de sécurité. Les applications web doivent appeler cette API via leur propre backend, qui est responsable de protéger les identifiants d'accès.
 
 Solutions possibles :
 
@@ -205,7 +205,7 @@ La clé doit rester côté serveur. Pour un outil partagé entre plusieurs agent
 
 <summary><strong>Albert API propose-t-il une interface de chat ?</strong></summary>
 
-Non. Le playground permet de créer des clés et de tester les modèles, pas de travailler au quotidien. Pour un assistant conversationnel, utilisez l'[Assistant IA](https://assistant.numerique.gouv.fr/), ou développez votre propre interface avec Albert API.
+Non. Le playground permet de créer des clés et de tester les modèles, pas de travailler au quotidien. Pour un assistant conversationnel, utilisez [L'Assistant](https://assistant.numerique.gouv.fr/), ou développez votre propre interface avec Albert API.
 
 </details>
 
@@ -213,7 +213,7 @@ Non. Le playground permet de créer des clés et de tester les modèles, pas de 
 
 <summary><strong>Albert API est-il accessible depuis le RIE ?</strong></summary>
 
-Albert API est accessible depuis [internet](https://albert.api.etalab.gouv.fr). Si votre poste ou votre serveur passe par le RIE ou par un proxy d'administration, celui-ci doit autoriser le domaine `albert.api.etalab.gouv.fr` : voyez avec votre DSI. Suivez le [changelog](changelog.md) pour les évolutions.
+Non, Albert API n'est pas exposé sur le RIE : il est accessible uniquement depuis [internet](https://albert.api.etalab.gouv.fr). Si votre poste ou votre serveur passe par le RIE ou par un proxy d'administration, celui-ci doit laisser sortir les requêtes vers `albert.api.etalab.gouv.fr` : voyez avec votre DSI. Suivez le [changelog](changelog.md) pour les évolutions.
 
 </details>
 
@@ -223,7 +223,7 @@ Albert API est accessible depuis [internet](https://albert.api.etalab.gouv.fr). 
 
 <summary><strong>Pourquoi tel modèle n'est-il pas disponible ?</strong></summary>
 
-La capacité de calcul est limitée et le catalogue est mis à jour environ une fois par trimestre. Les suggestions sont étudiées à chaque mise à jour. Voir [Mises à jour du catalogue](../modeles/available-models.md#mises-a-jour-du-catalogue).
+La capacité de calcul est limitée et le catalogue est mis à jour environ trois fois par an. Les suggestions sont étudiées à chaque mise à jour. Voir [Mises à jour du catalogue](../modeles/available-models.md#mises-a-jour-du-catalogue).
 
 </details>
 
@@ -249,7 +249,7 @@ Oui pour les données sensibles au sens de la loi SREN, non pour les information
 
 <summary><strong>Est-ce que je peux utiliser Albert API avec des données de santé ?</strong></summary>
 
-[Aucune donnée de santé à caractère personnelle n'est conservée par Albert API](security.md) : aucun contenu de requête, aucune conversation, aucun entrainement, les données de traces ne permet de déduire des informations sur la santé d'une personne.
+[Aucune donnée de santé à caractère personnel n'est conservée par Albert API](security.md) : aucun contenu de requête, aucune conversation, aucun entraînement ; les données de trace ne permettent pas de déduire d'informations sur la santé d'une personne.
 
 En conséquence, Albert API est compatible avec le traitement de données de santé, et ne nécessite pas de certification HDS.
 

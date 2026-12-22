@@ -4,7 +4,7 @@ icon: terminal
 
 # Coder avec Albert API
 
-Albert API expose une API compatible OpenAI. Vous pouvez donc configurer la plupart des agents de code (en terminal et dans votre éditeur) pour qu'ils utilisent les modèles souverains de l'État hébergés sur AlbertAPI
+Albert API expose une API compatible OpenAI. Vous pouvez donc configurer la plupart des agents de code (en terminal et dans votre éditeur) pour qu'ils utilisent les modèles souverains de l'État hébergés sur Albert API.
 
 Cette page liste les configurations pour les principaux outils actuels.
 
@@ -42,7 +42,7 @@ Le catalogue de modèles évolue régulièrement (ajout, suppression) et les ide
 * la page [Modèles disponibles](https://guides.ia.numerique.gouv.fr/albert-api/modeles/available-models) pour les modèles, leurs capacités et leurs fenêtres de contexte ;
 * le [Changelog](https://guides.ia.numerique.gouv.fr/albert-api/ressources/changelog) pour les ajouts, retraits et migrations annoncés.
 
-Récupérez ensuite l'identifiant exact avec la liste des modèles, et utilisez le champ **`id`**, pas une valeur du champ `aliases` : les alias sont une commodité d'affichage et changent sans préavis.
+Récupérez ensuite l'identifiant exact avec la liste des modèles, et utilisez le champ **`id`**, pas une valeur du champ `aliases` : un alias peut pointer vers un autre modèle lors d'une mise à jour du catalogue, ce qui changerait la fenêtre de contexte ou le comportement de votre outil.
 
 ```bash
 curl -s https://albert.api.etalab.gouv.fr/v1/models \
@@ -97,7 +97,7 @@ La clé `shell` ci-dessus concerne Windows avec Git Bash. Supprimez-la sous macO
 <summary><strong>OpenCode V1</strong></summary>
 
 {% hint style="info" %}
-OpenCode a lancé [OpenCode V2](https://opencode.ai/v2/docs) en Septembre 2026. L'installation ci-dessous fonctionne avec [OpenCode V1](https://opencode.ai/docs).
+OpenCode a lancé [OpenCode V2](https://opencode.ai/v2/docs) en septembre 2026. L'installation ci-dessous fonctionne avec [OpenCode V1](https://opencode.ai/docs).
 {% endhint %}
 
 * Site officiel et installation : [https://opencode.ai/](https://opencode.ai/)
@@ -186,7 +186,7 @@ Sous Windows avec Git Bash, ajoutez `"shell": "C:\\Program Files\\Git\\bin\\bash
 
 <summary><strong>Cline (terminal)</strong></summary>
 
-Site officiel et installation : [https://cline.bot/](https://cline.bot/)
+* Site officiel et installation : [https://cline.bot/](https://cline.bot/)
 
 * Documentation de configuration : [https://docs.cline.bot/provider-config/openai-compatible](https://docs.cline.bot/provider-config/openai-compatible)
 * Fichier de configuration utilisateur : `~/.cline/data/settings/providers.json`
@@ -262,9 +262,9 @@ Documentation : [https://opencode.ai/docs/ide/](https://opencode.ai/docs/ide/)
 
 <summary><strong>Les extensions Cline et Kilo Code</strong></summary>
 
-Cline et Kilo Code proposent aussi en extension pour VS Code, Cursor, Windsurf, VSCodium et JetBrains. Si vous avez configuré l'outil comme expliqué précédemment vous n'avez rien d'autre à régler.
+Cline et Kilo Code proposent aussi une extension pour VS Code, Cursor, Windsurf, VSCodium et JetBrains. Si vous avez configuré l'outil comme expliqué précédemment vous n'avez rien d'autre à régler.
 
-* **Cline** : recherchez « Cline » dans le panneau des extensions (`Ctrl+Shift+X` ou `Cmd+Shift+X`). Vous pouvez aussi configurer Albert API depuis ses réglages : **API Provider** `OpenAI Compatible`, puis **Base URL**, **API Key** et **Model ID**. À la première ouverture, Cline propose de se connecter à son propre service : ce n'est pas nécessaire avec votre clé AlbertAPI.\
+* **Cline** : recherchez « Cline » dans le panneau des extensions (`Ctrl+Shift+X` ou `Cmd+Shift+X`). Vous pouvez aussi configurer Albert API depuis ses réglages : **API Provider** `OpenAI Compatible`, puis **Base URL**, **API Key** et **Model ID**. À la première ouverture, Cline propose de se connecter à son propre service : ce n'est pas nécessaire avec votre clé Albert API.\
   Documentation : [https://docs.cline.bot/getting-started/installing-cline](https://docs.cline.bot/getting-started/installing-cline)
 * **Kilo Code** : recherchez « Kilo Code » ; sous VS Code, choisissez **Install Pre-Release Version** dans le menu du bouton **Install** (canal recommandé par l'éditeur). Vous pouvez aussi configurer Albert API depuis **Settings** → **Providers** → **Custom provider** (Provider API : `OpenAI Compatible`).\
   Documentation : [https://kilo.ai/docs/getting-started/installing](https://kilo.ai/docs/getting-started/installing)
@@ -275,7 +275,7 @@ Cline et Kilo Code proposent aussi en extension pour VS Code, Cursor, Windsurf, 
 
 <summary><strong>GitHub Copilot</strong></summary>
 
-Simon Roux maintient une extension VS Code qui **enregistre AlbertAPI comme fournisseur de modèles à l'intérieur de GitHub Copilot Chat**. Ce n'est pas une extension autonome : elle suppose que GitHub Copilot est déjà installé et connecté, et VS Code en version 1.125 ou ultérieure.
+Simon Roux maintient une extension VS Code qui **enregistre Albert API comme fournisseur de modèles à l'intérieur de GitHub Copilot Chat**. Ce n'est pas une extension autonome : elle suppose que GitHub Copilot est déjà installé et connecté, et VS Code en version 1.125 ou ultérieure.
 
 [https://forge.apps.education.fr/rouxsimon/albert-vscode](https://forge.apps.education.fr/rouxsimon/albert-vscode)
 
@@ -289,11 +289,11 @@ De façon générale, **n’importe quel plugin / IDE** capable d’appeler un m
 
 Albert API ne répond pas sur ces endpoints :
 
-* `POST /v1/responses`, le format récent d'OpenAI, utilisé notamment par Codex CLI
+* `POST /v1/responses`, le format récent d'OpenAI, utilisé notamment par Codex CLI (sa prise en charge est prévue pour janvier 2027)
 * `POST /v1/messages`, le format d'Anthropic, utilisé par Claude Code
 * `POST /v1/completions`, le format historique utilisé pour l'autocomplétion
 
-Ces outils ne peuvent donc pas être branchés directement sur Albert API. llm-proxy (voir la section Pi ci-dessus) expose ces formats en local et les traduit vers Albert API. Le dépot de llm-proxy contient un guide par outil.
+Ces outils ne peuvent donc pas être branchés directement sur Albert API. llm-proxy (voir la section Pi ci-dessus) expose ces formats en local et les traduit vers Albert API. Le dépôt de llm-proxy contient un guide par outil.
 
 ## Dépannage
 
@@ -318,8 +318,7 @@ Un agent de code renvoie tout le contexte (fichiers, historique) à chaque étap
 
 <summary><strong>L'agent n'appelle pas ses outils, ou boucle</strong></summary>
 
-* Essayez `gpt-oss-120b`, le modèle le plus fiable pour les appels d'outils.
-* Si l'outil le permet, laissez `tool_choice` sur `auto`.
+* Vérifiez que le modèle prend en charge le _function calling_ sur la page [Modèles disponibles](../modeles/available-models.md).
 * Si les appels d'outils arrivent mal formés, désactivez le streaming.
 
 </details>
@@ -328,7 +327,7 @@ Un agent de code renvoie tout le contexte (fichiers, historique) à chaque étap
 
 <summary><strong>Réponses lentes ou erreurs 503</strong></summary>
 
-Le modèle est saturé, ce qui arrive souvent avec les modèles de code très demandés. Réessayez plus tard ou configurez un modèle de repli. Suivez l'état des modèles sur la [page de statut](https://albert.status.etalab.gouv.fr/).
+Le modèle est saturé, ce qui arrive souvent avec les modèles de code très demandés. Réessayez plus tard ou configurez un modèle de repli. Suivez l'état des modèles sur la [page de statut](https://ia.numerique.gouv.fr/outils-ia/albert-api/statuts-de-lapi/).
 
 </details>
 

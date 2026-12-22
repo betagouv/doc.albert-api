@@ -87,9 +87,9 @@ Le paramètre `response_format` permet de choisir le format de la réponse. Ce f
 
 | `response_format` | Description |
 |---|---|
-| `json` (defaut) | Réponse au format JSON, contient le texte transcrit. |
+| `json` (défaut) | Réponse au format JSON, contient le texte transcrit. |
 | `text` | Réponse au format TXT, contient uniquement le texte transcrit. |
 | `verbose_json` | Réponse au format JSON en indiquant le début et la fin de chaque phrase. |
 | `srt` | Réponse au format SRT. |
 | `vtt` | Réponse au format VTT. |
-| `diarized_json` | Réponse au format JSON en indiquant le début et la fin de chaque phrase et les changements de speakers. Ce format utilisé pour les transcriptions des réunions.|
+| `diarized_json` | Réponse au format JSON en indiquant le début et la fin de chaque phrase et les changements de locuteurs. Ce format est utilisé pour les transcriptions des réunions.|

@@ -21,7 +21,7 @@ Une question sur vos quotas ? Demandez à l'[assistant IA de cette documentation
 | 🚀 **Production limitée** | Un **projet** ou un service numérique qui passe en production | Formulaire + email (voir ci-dessous). Accordé projet par projet |
 | 🏭 **Production** | Les projets des [administrations partenaires](../prise-en-main/acces-et-eligibilite.md#administrations-partenaires) | Accord du référent IA de votre ministère |
 | ⏱️ **Hausse temporaire** | Une formation, un événement, un traitement ponctuel | Email, avec les dates |
-| 🌙 **Night Shift** | Des traitements par lots (_batch_) volumineux, la nuit | Email, sous conditions |
+| 🌙 **Night Shift** | Des traitements par lots (_batch_) volumineux, la nuit | Email, au cas par cas |
 
 {% hint style="info" %}
 Les niveaux supérieurs servent à faire passer des **projets** en production. Ils ne sont pas attribués à titre individuel pour du développement : en expérimentation, vous disposez déjà de quotas adaptés au développement.
@@ -144,11 +144,9 @@ Ce niveau permet des traitements par lots (_batch_) dans l'attente de la fonctio
 
 ### Conditions d'accès
 
-* Être déjà en production limitée.
-* Faire partie des [administrations partenaires](#niveaux-dacces-tiers).
-* Avoir des besoins dépassant les quotas de la production limitée et nécessitant un traitement asynchrone pendant la nuit.
+Ce niveau est une solution transitoire, accordée **au cas par cas** aux projets bloqués par les quotas de la production limitée et dont les traitements peuvent tourner la nuit, en asynchrone. Il demande un suivi de notre part pour vérifier que les horaires sont respectés.
 
-Pour activer le niveau Night Shift, écrivez à : albert.api@numerique.gouv.fr.
+Pour en faire la demande, écrivez à : albert.api@numerique.gouv.fr, en décrivant le traitement et les volumes.
 
 ### Conditions d'utilisation
 
@@ -254,9 +252,9 @@ Les tokens sont comptabilisés **uniquement sur les inputs** de la requête.
 Voici un exemple de requête :
 ```json
 {
-    "model": "openweight-embeddings-large",
+    "model": "openweight-embeddings",
     "input": [
-        "Albert API est un outil de IA open source.", → 10 tokens
+        "Albert API est un outil d'IA open source.", → 10 tokens
         "Il est développé par la communauté de l'IA open source." → 13 tokens
     ]
 }
@@ -273,10 +271,10 @@ Les tokens sont comptabilisés **uniquement sur le query et les documents** de l
 Voici un exemple de requête :
 ```json
 {
-    "model": "openweight-rerank-large",
-    "query": "Albert API est un outil de IA open source.", → 10 tokens
+    "model": "openweight-rerank",
+    "query": "Albert API est un outil d'IA open source.", → 10 tokens
     "documents": [
-        "Albert API est un outil de IA open source.", → 10 tokens
+        "Albert API est un outil d'IA open source.", → 10 tokens
         "Il est développé par la communauté de l'IA open source." → 13 tokens
     ]
 }
@@ -379,7 +377,7 @@ Voici un exemple de requête avec sa réponse :
 
 ### Décompte du modèle ou d'Albert API
 
-Lorsque le modèle renvoie son propre décompte de tokens (champ `usage` de sa réponse), Albert API reprend ce décompte, calculé avec le tokenizer du modèle. Sinon, Albert API compte les tokens avec son propre tokenizer, voir la FAQ *[Qu'est ce qu'un token ?](../ressources/faq.md#quest-ce-quun-token)*.
+Lorsque le modèle renvoie son propre décompte de tokens (champ `usage` de sa réponse), Albert API reprend ce décompte, calculé avec le tokenizer du modèle. Sinon, Albert API compte les tokens avec son propre tokenizer, voir la FAQ *[Qu'est-ce qu'un token ?](../ressources/faq.md#quest-ce-quun-token)*.
 
 ### Tokens en cache
 
@@ -423,7 +421,7 @@ Appelez l’endpoint [GET /v1/limits](https://guides.ia.numerique.gouv.fr/albert
 
 ```bash
 curl -X GET "https://albert.api.etalab.gouv.fr/v1/limits" \
-  -H "Authorization: Bearer $API_KEY"
+  -H "Authorization: Bearer $ALBERT_API_KEY"
 ```
 
 La réponse contient un élément par modèle auquel vous avez accès :
@@ -489,7 +487,7 @@ Le corps de la réponse contient aussi un champ `usage` avec le détail des toke
     "prompt_tokens_details": {
         "cached_tokens": int
     },
-    "cost": int,
+    "cost": float,
     "impacts": {
         "kWh": float,
         "kgCO2eq": float
@@ -513,7 +511,7 @@ Appelez l’endpoint [GET /v1/usage](https://guides.ia.numerique.gouv.fr/albert-
 
 ```bash
 curl -G "https://albert.api.etalab.gouv.fr/v1/usage" \
-  -H "Authorization: Bearer $API_KEY" \
+  -H "Authorization: Bearer $ALBERT_API_KEY" \
   -d start_time=... \
   -d end_time=...
 ```

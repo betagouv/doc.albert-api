@@ -4,14 +4,14 @@ icon: rocket
 
 # Démarrage rapide
 
-Pour envoyer des requêtes à Albert API, vous devez créer une clef d'API depuis l'interface [Playground](https://albert.playground.etalab.gouv.fr/) d'Albert API.
+Pour envoyer des requêtes à Albert API, vous devez créer une clé d'API depuis l'interface [Playground](https://albert.playground.etalab.gouv.fr/) d'Albert API.
 
 {% hint style="warning" %}
 Albert API est réservé aux agents des administrations de l'État et des organismes sous sa tutelle. Vous cherchez un assistant conversationnel plutôt qu'une API ? Voir [Accès et éligibilité](acces-et-eligibilite.md).
 {% endhint %}
 
 {% hint style="info" %}
-Une clef d'API est un identifiant de connexion (_Bearer token_) permettant de vous authentifier lors de vos appels API. Elle commence par `sk-eyJhbG...`.
+Une clé d'API est un identifiant de connexion (_Bearer token_) permettant de vous authentifier lors de vos appels API. Elle commence par `sk-eyJhbG...`.
 {% endhint %}
 
 {% stepper %}
@@ -24,14 +24,14 @@ Si vous êtes redirigé vers une page indiquant que votre accès est refusé, co
 {% endstep %}
 
 {% step %}
-### Créer une clef d'API
+### Créer une clé d'API
 
-Une fois connecté à l'interface Playground, rendez-vous sur la page [_API Keys_](https://albert.playground.etalab.gouv.fr/keys) et créez une clef en lui attribuant un nom. La clef expire au bout d'un an au maximum ; vous pouvez choisir une durée plus courte.
+Une fois connecté à l'interface Playground, rendez-vous sur la page [_API Keys_](https://albert.playground.etalab.gouv.fr/keys) et créez une clé en lui attribuant un nom. La clé expire au bout d'un an au maximum ; vous pouvez choisir une durée plus courte.
 
 {% hint style="info" %}
 Après création, la clé est affichée **une seule fois**. Copiez-la immédiatement et conservez-la dans un gestionnaire de secrets (ou variable d’environnement), car **vous ne pourrez pas l'afficher** ensuite.
 
-Pour en savoir plus sur les clefs d'API, consultez la documentation dédiée [ici](../compte-and-usage/api-keys.md).
+Pour en savoir plus sur les clés d'API, consultez la documentation dédiée [ici](../compte-and-usage/api-keys.md).
 {% endhint %}
 {% endstep %}
 
@@ -41,7 +41,7 @@ Pour en savoir plus sur les clefs d'API, consultez la documentation dédiée [ic
 Pour cette première requête, nous allons appeler le modèle `openweight-small`. Ouvrez un terminal et exécutez le code ci-dessous.
 
 {% hint style="info" %}
-Remplacez la valeur `$ALBERT_API_KEY` par la valeur de votre clef API.
+Définissez d'abord la variable d'environnement `ALBERT_API_KEY` avec votre clé, par exemple `export ALBERT_API_KEY="sk-..."` dans votre terminal.
 {% endhint %}
 
 {% tabs %}

@@ -12,7 +12,7 @@ Chaque modèle est associé à un type de modèle. Pour en savoir plus sur les t
 
 ## Choisir un modèle
 
-Les **alias** `openweight-…` désignent le modèle recommandé pour chaque usage. Lors d'une mise à jour du catalogue, un alias peut pointer vers un nouveau modèle : utilisez l'alias pour suivre automatiquement les mises à jour, ou l'identifiant exact pour garder un comportement stable.
+Les **alias** `openweight-…` désignent le modèle recommandé pour chaque usage. Lors d'une mise à jour du catalogue, un alias peut pointer vers un nouveau modèle : utilisez l'alias pour suivre automatiquement les mises à jour, ou l'identifiant exact pour garder un comportement stable (mais vous aurez besoin de le mettre à jour si le modèle change).
 
 | Besoin | Modèle conseillé | Alias |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Les **alias** `openweight-…` désignent le modèle recommandé pour chaque usa
 | **Transcription** audio | `whisper-large-v3` | `openweight-audio` |
 
 {% hint style="info" %}
-Pour des agents qui enchaînent des appels d'outils, `gpt-oss-120b` est le modèle le plus fiable (voir [Function calling & outils](../guides/function-calling.md)). Pour les outils de code, voir [Coder avec Albert API](../guides/code.md).
+Pour les outils de code, voir [Coder avec Albert API](../guides/code.md).
 {% endhint %}
 
 Albert API ne propose pas de génération d'images, de synthèse vocale (_text-to-speech_) ni de recherche web.
@@ -417,11 +417,10 @@ Ce modèle est accessible uniquement aux administrations partenaires qui en font
 
 ## Mises à jour du catalogue
 
-Le catalogue est mis à jour **environ une fois par trimestre**. Les modèles sont choisis en fonction des besoins des administrations et de la capacité de calcul disponible, qui est limitée : chaque nouveau modèle en remplace souvent un autre.
+Le catalogue est mis à jour **environ trois fois par an**. Les modèles sont choisis en fonction des besoins des administrations et de la capacité de calcul disponible, qui est limitée : chaque nouveau modèle en remplace souvent un autre.
 
 * Les utilisateurs sont **prévenus avant le retrait** d'un modèle (par email et dans le [changelog](../ressources/changelog.md)).
 * Les modèles peu utilisés peuvent être retirés.
-* Les modèles extra-européens sont réservés à la génération de code.
 * Vous souhaitez proposer un modèle ? Écrivez-nous ou passez par [Tchap](../ressources/support.md) : les suggestions sont étudiées à chaque mise à jour.
 
 ## Restrictions d'accès

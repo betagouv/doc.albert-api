@@ -20,7 +20,7 @@ Connectez-vous sur le [playground](https://albert.playground.etalab.gouv.fr/), r
 {% endtab %}
 
 {% tab title="API" icon="square-terminal" %}
-Vous pouvez créer une clef d'API en appelant le endpout POST `/v1/keys`. **Attention, vous devez disposer d'une clef API existante pour créer une nouvelle clef.** Cette méthode de création est utilisée pour renouveler des clefs de manière automatique. Si vous ne disposez pas d'une clef API existante, vous pouvez en créer une sur le Playground.
+Vous pouvez créer une clef d'API en appelant le endpoint POST `/v1/keys`. **Attention, vous devez disposer d'une clef API existante pour créer une nouvelle clef.** Cette méthode de création est utilisée pour renouveler des clefs de manière automatique. Si vous ne disposez pas d'une clef API existante, vous pouvez en créer une sur le Playground.
 
 Remplacez `$ALBERT_API_KEY` par une clef non expirée dans la commande ci-dessous.
 
@@ -37,9 +37,11 @@ Pour en savoir plus sur les endpoints `/v1/keys`, consultez l'API Reference [ici
 
 ### Expiration des clefs
 
-**Toutes les clefs API ont une date d'expiration de maximum 1 an à compter de la date de création.** Vous pouvez configurer une clef avec une date d'expiration inférieure à 1 an lors de la création. Il est en revanche impossible d'obtenir une clef sans expiration pour des raisons de sécurité.
+**Toutes les clefs API ont une date d'expiration de maximum 1 an à compter de la date de création.** Vous pouvez configurer une clef avec une date d'expiration inférieure à 1 an lors de la création. Il est en revanche impossible d'obtenir une clef sans expiration pour des raisons de sécurité. Sur le Playground, une clef créée sans date d'expiration expire au bout d'un an.
 
-**Exemple de requête :**
+Pensez à noter la date d'expiration de vos clefs en production et à les renouveler avant l'échéance (vous pouvez automatiser ce renouvellement avec `POST /v1/keys`).
+
+Clef perdue, clef divulguée, départ d'un agent : voir [Connexion et compte](connexion-et-compte.md#gerer-son-compte-dans-la-duree).
 
 ### Consulter ses clefs
 
@@ -100,4 +102,4 @@ Pour en savoir plus sur les endpoints `/v1/keys`, consultez l'API Reference [ici
 
 ### Limites de consommation
 
-Toutes vos clefs d'API partagent les mêmes limites de consommation. En effet, ces limites sont appliquées au niveau de votre utilisateur. Pour en savoir plus sur les limites de consommation, consultez la section [Quotas & limites](quotas.md).
+Toutes vos clefs d'API partagent les mêmes limites de consommation. En effet, ces limites sont appliquées au niveau de votre compte : si une application consomme tout votre quota, vos autres clefs sont bloquées aussi. Pour en savoir plus sur les limites de consommation, consultez la section [Quotas & limites](quotas.md).

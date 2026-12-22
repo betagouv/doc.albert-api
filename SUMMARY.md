@@ -3,6 +3,7 @@
 ## Prise en main
 
 * [Qu'est-ce qu'Albert API ?](README.md)
+* [Accès et éligibilité](prise-en-main/acces-et-eligibilite.md)
 * [Démarrage rapide](prise-en-main/quickstart.md)
 
 ## API REFERENCE
@@ -41,6 +42,7 @@
 
 ## Compte & usage
 
+* [Connexion et compte](compte-and-usage/connexion-et-compte.md)
 * [Clefs API](compte-and-usage/api-keys.md)
 * [Quotas et limites](compte-and-usage/quotas.md)
 * [Usage et facturation](compte-and-usage/usage.md)

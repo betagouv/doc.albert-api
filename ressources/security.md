@@ -69,6 +69,46 @@ En conséquence, Albert API est compatible avec le traitement de données de san
 
 Toutefois, en tant qu'utilisateur d'Albert API, l'administration peut être dans l'obligation de recourir à un hébergeur certifié HDS et/ou de certifier son produit, notamment si elle conserve des données de santé à caractère personnel pour le compte de tiers.
 
+## Questions fréquentes
+
+<details>
+
+<summary><strong>Quelles données puis-je envoyer à Albert API ?</strong></summary>
+
+Albert API est homologué pour traiter des **données sensibles** au sens de l'article 31 de la loi SREN. Il n'est **pas** homologué pour les informations classifiées, ni pour les informations portant la mention **Diffusion Restreinte**.
+
+Cette homologation couvre l'ensemble de l'inférence : génération de texte, embeddings, reranking, OCR et transcription.
+
+</details>
+
+<details>
+
+<summary><strong>Dois-je faire une analyse d'impact (AIPD) ?</strong></summary>
+
+L'administration qui déploie un outil utilisant Albert API est responsable de traitement : c'est à elle d'évaluer si une AIPD est nécessaire et de la réaliser, avec son DPO. La DINUM intervient comme sous-traitant (article 28 du RGPD). Un acte de sous-traitance peut être établi avec l'administration qui déploie l'outil, et un atelier technique peut être organisé pour répondre aux questions résiduelles.
+
+</details>
+
+<details>
+
+<summary><strong>Comment obtenir le dossier d'homologation ?</strong></summary>
+
+La décision d'homologation est publique (voir ci-dessous). Les éléments détaillés du dossier de sécurité sont transmis sur demande au **FSSI ou RSSI de votre ministère** : demandez-lui de nous contacter.
+
+</details>
+
+<details>
+
+<summary><strong>Les réponses des modèles sont-elles filtrées ou modérées ?</strong></summary>
+
+Non. Albert API ne filtre pas les contenus et ne conserve rien qui permette une analyse a posteriori. Si votre outil s'adresse à un public qui doit être protégé (élèves, usagers), la modération et la prévention des usages abusifs relèvent de votre application.
+
+</details>
+
+{% hint style="success" icon="sparkles" %}
+Une autre question de conformité ? Posez-la à l'[assistant IA de cette documentation](https://guides.ia.numerique.gouv.fr/albert-api?ask=Puis-je%20utiliser%20Albert%20API%20avec%20des%20donn%C3%A9es%20sensibles%20%3F).
+{% endhint %}
+
 ## Vérifiabilité
 
 Les affirmations de cette note sont vérifiables par l'administration utilisatrice. La DINUM s'engage à fournir sur demande :

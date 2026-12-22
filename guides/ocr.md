@@ -13,7 +13,7 @@ Albert API propose deux façons de faire de l'OCR :
 2. **`/v1/ocr`** avec **`mistral-ocr-4-1-1`** : cet endpoint reproduit l'[endpoint `/v1/ocr` de l'API SaaS de Mistral AI](https://mistral.ai/news/mistral-ocr/) et donne accès à la pipeline complète d'OCR de Mistral AI, que nous hébergeons nous-mêmes.
 
 {% hint style="warning" %}
-⚠️ **`mistral-ocr-4-1-1`** n'est **pas accessible à l'ensemble des utilisateurs**. Si vous n'y avez pas accès, utilisez `/v1/chat/completions` avec **`openweight-ocr`**, qui couvre la grande majorité des besoins d'OCR et est disponible par défaut.
+⚠️ **`mistral-ocr-4-1-1`** n'est **pas accessible à l'ensemble des utilisateurs** : il est réservé aux administrations partenaires et accordé projet par projet. Si vous n'y avez pas accès, utilisez `/v1/chat/completions` avec **`openweight-ocr`**, qui couvre la grande majorité des besoins d'OCR et est disponible par défaut.
 {% endhint %}
 
 {% hint style="info" %}
@@ -163,7 +163,7 @@ Conseils :
 
 L'endpoint **`POST /v1/ocr`** reproduit l'endpoint `/v1/ocr` de l'API SaaS de Mistral AI et donne accès à la pipeline complète d'OCR de Mistral AI, hébergée par nos soins (offre Mistral Entreprise on-premise). Il prend en entrée un **document** ou une **image** référencé(e) dans le corps de la requête JSON et retourne, pour chaque page, le texte extrait (au format markdown) ainsi que, selon la configuration, des **annotations**.
 
-Pour le détail complet des clés et schémas, voir la [page de l'endpoint OCR](https://doc.incubateur.net/alliance/albert-api/api-reference/liste-des-endpoint/ocr).
+Pour le détail complet des clés et schémas, voir la [page de l'endpoint OCR](https://guides.ia.numerique.gouv.fr/albert-api/api-reference/liste-des-endpoint/ocr).
 
 ### Modèle disponible
 

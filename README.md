@@ -10,20 +10,29 @@ Albert API permet aux applications et agents d’appeler des modèles de **gén�
 
 Cette documentation vise les **développeurs et développeuses** qui intègrent l’API dans un produit ou un script : authentification, choix de modèles, appels HTTP et bonnes pratiques opérationnelles (quotas, erreurs, retries).
 
+{% hint style="info" %}
+Vous cherchez un assistant conversationnel prêt à l'emploi ? Utilisez l'[Assistant IA](https://assistant.numerique.gouv.fr/). Pour transcrire des réunions, utilisez [Transcripts](https://transcripts.numerique.gouv.fr/). Albert API est l'API sur laquelle ce type d'outils peut être construit.
+{% endhint %}
+
 ## URL et spécification
 
 * **URL de base :** `https://albert.api.etalab.gouv.fr`
-* **OpenAPI 3.1 :** [Référence OpenAPI interactive et schémas](https://doc.incubateur.net/alliance/albert-api/api-reference/liste-des-endpoint)
+* **OpenAPI 3.1 :** [Référence OpenAPI interactive et schémas](api-reference/liste-des-endpoint/README.md)
 
 ## Prochaines étapes
 
-1. [Authentification](/broken/pages/kAnuH9jbzC0DENsy17Pl) — en-tête Bearer et obtention d’un jeton.
+1. [Accès et éligibilité](prise-en-main/acces-et-eligibilite.md) — qui peut utiliser Albert API.
 2. [Démarrage rapide](prise-en-main/quickstart.md) — premier appel `POST /v1/chat/completions`.
-3. [Guides](guides/chat-completions.md) — paramètres avancés, streaming, outils et RAG.
+3. [Clefs API](compte-and-usage/api-keys.md) — en-tête Bearer, expiration et révocation des clefs.
+4. [Guides](guides/chat-completions.md) — paramètres avancés, streaming, outils et RAG.
+
+{% hint style="success" icon="sparkles" %}
+**Une question ?** Posez-la à l'[assistant IA de cette documentation](https://guides.ia.numerique.gouv.fr/albert-api?ask=) : il connaît toutes les pages de ce site.
+{% endhint %}
 
 ## Obtenir un accès
 
-Si vous êtes agent de la fonction publique d’État, l’accès à Albert API se fait automatiquement via ProConnect. Si vous rencontrez des problèmes de connexion, veuillez consulter notre [FAQ](https://guides.ia.numerique.gouv.fr/albert-api/ressources/faq#pourquoi-mon-compte-nest-pas-autorise)
+Si vous êtes agent d'une administration de l’État ou d'un organisme sous sa tutelle, l’accès à Albert API est gratuit et se fait directement via ProConnect, sans demande préalable. Voir [Accès et éligibilité](prise-en-main/acces-et-eligibilite.md) et, en cas de problème de connexion, [Connexion et compte](compte-and-usage/connexion-et-compte.md).
 
 ## Tarifs & quotas (vision par modèle)
 
@@ -48,7 +57,7 @@ Albert API bénéficie d’un environnement cloud souverain (certification **Sec
 
 Albert API est **compatible OpenAI** sur les endpoints courants : en conservant votre code basé sur le SDK ou sur des appels HTTP OpenAI, vous changez en principe uniquement la **base URL** (ici `https://albert.api.etalab.gouv.fr/v1`) et la **clé** (jeton Albert).
 
-Pour aller plus loin : [Chat completions](guides/chat-completions.md), [page de l’endpoint Chat](https://doc.incubateur.net/alliance/albert-api/api-reference/liste-des-endpoint/chat).
+Pour aller plus loin : [Chat completions](guides/chat-completions.md), [page de l’endpoint Chat](https://guides.ia.numerique.gouv.fr/albert-api/api-reference/liste-des-endpoint/chat).
 
 ## Statut en production
 

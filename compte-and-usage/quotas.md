@@ -3,11 +3,60 @@ icon: "gauge-simple-max"
 ---
 # Quotas et limites
 
-Chaque compte dispose de limites de consommation. Ces limites sont configurées par la DINUM. Elles sont de 2 types : limites par token et limites par requête. 
+Chaque compte dispose de limites de consommation, configurées par la DINUM. Elles sont de 2 types : limites par token et limites par requête. Elles s'appliquent **au compte** : toutes vos clés partagent les mêmes quotas.
 
 Les limites sont comptabilisées uniquement sur les endpoints qui appellent des modèles : `/v1/audio/transcriptions`, `/v1/chat/completions`, `/v1/embeddings`, `/v1/ocr` et `/v1/rerank`.
 
-Vous pouvez consulter les limites par token et par requête pour chaque modèle dans la documentation des modèles disponibles [ici](../modeles/available-models.md). **Les limites sont définies selon des niveaux d’accès : expérimentation, production limitée, production ou partenaire.**
+Les valeurs exactes, modèle par modèle, sont indiquées sur la page [Modèles disponibles](../modeles/available-models.md). Elles dépendent de votre **niveau d'accès**.
+
+{% hint style="success" icon="sparkles" %}
+Une question sur vos quotas ? Demandez à l'[assistant IA de cette documentation](https://guides.ia.numerique.gouv.fr/albert-api?ask=Comment%20augmenter%20mes%20quotas%20Albert%20API%20%3F).
+{% endhint %}
+
+## Quel niveau pour moi ?
+
+| Niveau | Pour qui ? | Comment l'obtenir ? |
+| --- | --- | --- |
+| 🧪 **Expérimentation** | Tous les agents éligibles : développement, tests, usage individuel | Automatique à la création du compte |
+| 🚀 **Production limitée** | Un **projet** ou un service numérique qui passe en production | Formulaire + email (voir ci-dessous). Accordé projet par projet |
+| 🏭 **Production** | Les projets des [administrations partenaires](../prise-en-main/acces-et-eligibilite.md#administrations-partenaires) | Accord du référent IA de votre ministère |
+| ⏱️ **Hausse temporaire** | Une formation, un événement, un traitement ponctuel | Email, avec les dates |
+| 🌙 **Night Shift** | Des traitements par lots (_batch_) volumineux, la nuit | Email, sous conditions |
+
+{% hint style="info" %}
+Les niveaux supérieurs servent à faire passer des **projets** en production. Ils ne sont pas attribués à titre individuel pour du développement : en expérimentation, vous disposez déjà de quotas adaptés au développement.
+{% endhint %}
+
+## Demander plus de quotas
+
+{% stepper %}
+{% step %}
+### Vérifiez que votre compte existe
+
+Le compte est créé lors de votre **première connexion** au [playground](https://albert.playground.etalab.gouv.fr/) avec ProConnect. Sans compte, nous ne pouvons pas appliquer de quotas. Si l'application tournera avec un compte de service, connectez-vous d'abord avec ce compte (voir [Connexion et compte](connexion-et-compte.md#compte-nominatif-ou-compte-de-service)).
+{% endstep %}
+
+{% step %}
+### Remplissez le formulaire
+
+Remplissez le [formulaire de passage en production limitée](https://grist.numerique.gouv.fr/o/albert/forms/dteMmqusoagbJ68woTRTZF/11). Le formulaire **n'envoie pas d'accusé de réception**.
+{% endstep %}
+
+{% step %}
+### Envoyez un email
+
+Écrivez à [albert.api@numerique.gouv.fr](mailto:albert.api@numerique.gouv.fr?subject=Demande%20de%20quotas%20Albert%20API) en indiquant :
+
+* l'**adresse du compte** à faire évoluer ;
+* le **projet** : à quoi il sert, pour qui, combien d'utilisateurs ;
+* les **modèles** utilisés et les **volumes estimés** (requêtes par minute, tokens par jour) ;
+* le **calendrier** (et les dates de fin pour une hausse temporaire).
+
+Une demande précise est traitée bien plus vite.
+{% endstep %}
+{% endstepper %}
+
+Une fois le niveau appliqué, vos compteurs repartent de zéro. Vérifiez vos nouvelles limites sur la page _Limits_ du playground ou avec `GET /v1/limits` (voir [Comment suivre sa consommation ?](#comment-suivre-sa-consommation)).
 
 ## Niveaux d'accès (tiers)
 
@@ -17,12 +66,12 @@ Vous pouvez consulter les limites par token et par requête pour chaque modèle 
 
 ### Conditions d'accès
 
-L’accès à Albert API est ouvert à tous les agents de la fonction publique d'État à des fins d'expérimentation. Pour en savoir plus sur les différentes conditions d'éligibilité, consultez notre [FAQ](https://guides.ia.numerique.gouv.fr/albert-api/ressources/faq#pourquoi-mon-compte-nest-pas-autorise).
+L’accès à Albert API est ouvert à tous les agents de la fonction publique d'État à des fins d'expérimentation. Voir [Accès et éligibilité](../prise-en-main/acces-et-eligibilite.md).
 
 ### Conditions d'utilisation
 
 * Accès aux modèles principaux d’Albert API
-* Quotas d'utilisation bas, pouvant être augmentés selon le besoin (voir détails ci-dessous)
+* Quotas adaptés au développement et aux tests
 * Pas de garantie de disponibilité
 * Accès restreint en période de forte demande
 
@@ -34,31 +83,56 @@ L’accès à Albert API est ouvert à tous les agents de la fonction publique d
 
 ### Conditions d'accès
 
-Si vos quotas d'expérimentation s'avèrent insuffisants, deux étapes sont nécessaires :
+Ce niveau est accordé **projet par projet**, pour accélérer le passage en production de services numériques, notamment ceux qui ont un fort impact. Il ne sert pas au développement individuel.
 
-1. Remplir le formulaire suivant : [Formulaire production limitée](https://grist.numerique.gouv.fr/o/albert/forms/dteMmqusoagbJ68woTRTZF/11).
-2. Nous contacter à l'adresse : albert.api@numerique.gouv.fr.
-
-Nous appliquerons ensuite les quotas de « Production limitée » sur le compte indiqué.
+Pour en faire la demande, suivez les étapes de [Demander plus de quotas](#demander-plus-de-quotas).
 
 ### Conditions d'utilisation
 
-Ce niveau permet d'utiliser Albert API avec des volumes plus importants qu'en expérimentation, dans la limite des quotas de production limitée.
+* Volumes plus importants qu'en expérimentation, dans la limite des quotas de production limitée
+* Les modèles réservés aux administrations partenaires restent inaccessibles à ce niveau
+* Pas de garantie de disponibilité
 
 </details>
 
 <details>
 
-<summary><strong>🏭 Production</strong></summary>
+<summary><strong>🏭 Production (administrations partenaires)</strong></summary>
 
 ### Conditions d'accès
 
-Ce niveau correspond aux quotas de production standard (au-delà de la production limitée). Pour y accéder, contactez albert.api@numerique.gouv.fr.
+Ce niveau est réservé aux projets des **administrations partenaires**, qui cofinancent l'infrastructure d'Albert API. Il nécessite l'**accord explicite du référent IA** de votre ministère ou de votre établissement : faites-lui part de votre projet, puis écrivez-nous en le mettant en copie.
+
+Pour savoir si votre organisme est partenaire, rapprochez-vous de votre DSI ou de votre ministère de tutelle.
 
 ### Conditions d'utilisation
 
+* Accès à l'intégralité des modèles d'Albert API, y compris les modèles réservés aux partenaires
 * Quotas d'utilisation élevés, détaillés par modèle sur la page [Modèles disponibles](../modeles/available-models.md)
-* Pas de garantie de disponibilité équivalente au niveau partenaire
+* Garantie de disponibilité (SLA)
+* Accompagnement personnalisé
+
+{% hint style="info" icon="lightbulb" %}
+Pourquoi un cofinancement ?
+
+* Les coûts d’hébergement, de calcul (GPU, licences LLM) et de maintenance sont directement liés au nombre d’utilisateurs.
+* La mutualisation permet une meilleure efficience de la dépense publique et évite aux ministères d’investir individuellement dans des infrastructures coûteuses et complexes.
+* Albert API est une solution clé en main et sécurisée, permettant aux ministères de se concentrer sur leurs missions métiers.
+{% endhint %}
+
+</details>
+
+<details>
+
+<summary><strong>⏱️ Hausse temporaire</strong></summary>
+
+Pour une formation, un atelier, une démonstration ou un traitement ponctuel, nous pouvons relever les quotas de quelques comptes pendant une période donnée.
+
+Écrivez-nous suffisamment à l'avance en indiquant les adresses des comptes concernés, les dates, les modèles et le nombre de participants ou le volume à traiter. Prévenez-nous quand vous n'en avez plus besoin.
+
+{% hint style="warning" %}
+Une hausse de quotas ne garantit pas la disponibilité : si le modèle est très sollicité ce jour-là, vous pouvez recevoir des erreurs 503. Prévoyez un modèle de repli.
+{% endhint %}
 
 </details>
 
@@ -66,46 +140,22 @@ Ce niveau correspond aux quotas de production standard (au-delà de la productio
 
 <summary><strong>🌙 Night Shift</strong></summary>
 
-Ce tiers a pour objectif de permettre des usages de *batch* dans l'attente de la fonctionnalité sur Albert API. Dans ce tiers, vous disposez d'un accès quasi illimité aux modèles, à condition de vous engager à exécuter vos requêtes sur une tranche horaire déterminée.
+Ce niveau permet des traitements par lots (_batch_) dans l'attente de la fonctionnalité sur Albert API. Vous disposez d'un accès quasi illimité aux modèles, à condition d'exécuter vos requêtes sur une tranche horaire déterminée.
 
 ### Conditions d'accès
 
 * Être déjà en production limitée.
-* Faire partie des ministères partenaires d'Albert API (voir [🤝 Production (Partenaire)]())
-* Avoir des besoins dépassant les quotas standard de la production limitée et nécessitant un traitement asynchrone pendant la nuit.
+* Faire partie des [administrations partenaires](#niveaux-dacces-tiers).
+* Avoir des besoins dépassant les quotas de la production limitée et nécessitant un traitement asynchrone pendant la nuit.
 
-Pour activer le rôle Night Shift, adressez votre demande à : albert.api@numerique.gouv.fr.
+Pour activer le niveau Night Shift, écrivez à : albert.api@numerique.gouv.fr.
 
 ### Conditions d'utilisation
 
 * Soumettre les requêtes exclusivement entre 22 h et 4 h (heure de Paris).
 
 {% hint style="warning" %}
-Ce rôle remplace les quotas de la production limitée ; il convient donc de surveiller votre consommation en journée, car une utilisation excessive pourrait compromettre le bon fonctionnement de l’infrastructure.
-{% endhint %}
-
-</details>
-
-<details>
-
-<summary><strong>🤝 Production (Partenaire)</strong></summary>
-
-### Conditions d'accès
-
-Ce niveau est destiné aux produits des ministères partenaires. En décembre 2025, la DINUM a publié à destination des autres ministères une note visant au cofinancement des infrastructures d'Albert API.
-
-### Conditions d'utilisation
-
-* Accès à l'intégralité des modèles d'Albert API
-* Garantie de disponibilité (SLA)
-* Accompagnement personnalisé
-* Quotas d'utilisation élevés, pouvant être augmentés selon le besoin (voir détails ci-dessous)
-
-{% hint style="info" icon="lightbulb" %}
-Pourquoi un cofinancement ?
-* Les coûts d’hébergement, de calcul (GPU, licences LLM) et de maintenance sont directement liés au nombre d’utilisateurs.
-* La mutualisation permet une meilleure efficience de la dépense publique et évite aux ministères d’investir individuellement dans des infrastructures coûteuses et complexes.
-* Albert API est une solution clé en main et sécurisée, permettant aux ministères de se concentrer sur leurs missions métiers.
+Ce niveau remplace les quotas de la production limitée ; surveillez donc votre consommation en journée, car une utilisation excessive pourrait compromettre le bon fonctionnement de l’infrastructure.
 {% endhint %}
 
 </details>
@@ -353,6 +403,8 @@ Les requêtes sont comptabilisées uniquement sur les endpoints qui appellent un
 1. **Avant l'appel au modèle** : la requête est refusée (**429**) s'il ne vous reste plus de requête dans votre limite RPM ou RPD, ou s'il vous reste moins de tokens dans votre limite TPM ou TPD que n'en compte le prompt. Le prompt est alors estimé avec le tokenizer d'Albert API, car le modèle n'a pas encore répondu.
 2. **Après une réponse réussie** : la requête compte pour 1 dans vos limites RPM et RPD, et ses tokens sont décomptés de vos limites TPM et TPD.
 
+Les limites par minute et par jour sont calculées sur des **fenêtres glissantes** : une requête cesse de compter 1 minute (RPM, TPM) ou 24 heures (RPD, TPD) après avoir été décomptée. Il n'y a pas de remise à zéro à heure fixe.
+
 Une requête refusée ou en échec n'est jamais décomptée. En streaming, la requête est décomptée à la fin du flux. Si vous coupez le flux avant la fin, la requête est décomptée avec les tokens du prompt et les tokens générés déjà reçus.
 
 ## Comment suivre sa consommation ?
@@ -476,4 +528,4 @@ Lorsqu’une de vos limites est atteinte, l’API répond **429 Too Many Request
 
 ### Modèle saturé
 
-Indépendamment de vos limites, un modèle qui reçoit trop de requêtes simultanées peut répondre **503 Model is too busy**. Cette réponse inclut un en-tête **`Retry-After`** indiquant le nombre de secondes à attendre avant de réessayer. Une requête refusée en 503 n’est pas décomptée de vos limites. Pour éviter d’être bloqué en production, prévoyez un repli vers un autre modèle, voir la FAQ *[Pourquoi l'API renvoie une erreur 503 « Model is too busy » ?](../ressources/faq.md#pourquoi-lapi-renvoi-une-erreur-503-model-is-too-busy)*.
+Indépendamment de vos limites, un modèle qui reçoit trop de requêtes simultanées peut répondre **503 Model is too busy**. Cette réponse inclut un en-tête **`Retry-After`** indiquant le nombre de secondes à attendre avant de réessayer. Une requête refusée en 503 n’est pas décomptée de vos limites. Pour éviter d’être bloqué en production, prévoyez un repli vers un autre modèle, voir la FAQ *[Pourquoi l'API renvoie une erreur 503 « Model is too busy » ?](../ressources/faq.md#pourquoi-lapi-renvoie-une-erreur-503-model-is-too-busy)*.

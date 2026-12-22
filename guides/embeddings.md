@@ -26,7 +26,7 @@ En savoir plus sur [la page des modèles disponibles](../modeles/available-model
 
 L'endpoint **`POST /v1/embeddings`** calcule un vecteur pour une chaîne unique ou pour une liste de chaînes. La réponse suit le format OpenAI classique : vous recevez un objet par entrée dans `data[]`, avec son `embedding` et son `index`, ainsi qu'un objet `usage` pour le suivi de consommation.
 
-Pour le détail complet des clés et schémas, voir la [page de l'endpoint Embeddings](https://doc.incubateur.net/alliance/albert-api/api-reference/liste-des-endpoint/embeddings).
+Pour le détail complet des clés et schémas, voir la [page de l'endpoint Embeddings](https://guides.ia.numerique.gouv.fr/albert-api/api-reference/liste-des-endpoint/embeddings).
 
 ### Modèles recommandés
 

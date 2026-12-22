@@ -135,4 +135,4 @@ console.log(`Max tokens: ${model.max_context_length}`);
 {% endtab %}
 {% endtabs %}
 
-Pour la documentation endpoint, voir la [page “Models”](https://doc.incubateur.net/alliance/albert-api/api-reference/liste-des-endpoint/models).
+Pour la documentation endpoint, voir la [page “Models”](https://guides.ia.numerique.gouv.fr/albert-api/api-reference/liste-des-endpoint/models).

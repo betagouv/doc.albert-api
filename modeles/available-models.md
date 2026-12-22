@@ -10,6 +10,27 @@ Albert API offre l’accès à une large gamme de modèles fondation open source
 Chaque modèle est associé à un type de modèle. Pour en savoir plus sur les types de modèles, voir [Types de modèles](model-types.md).
 {% endhint %}
 
+## Choisir un modèle
+
+Les **alias** `openweight-…` désignent le modèle recommandé pour chaque usage. Lors d'une mise à jour du catalogue, un alias peut pointer vers un nouveau modèle : utilisez l'alias pour suivre automatiquement les mises à jour, ou l'identifiant exact pour garder un comportement stable.
+
+| Besoin | Modèle conseillé | Alias |
+| --- | --- | --- |
+| Tâches complexes, rédaction, agents et **appels d'outils** (_function calling_) | `gpt-oss-120b` | `openweight-large` |
+| Tâches de complexité modérée, **analyse d'images** | `gemma-4-31b-it` | `openweight-medium` |
+| Tâches simples et rapides : classification, correction, extraction | `ministral-3-8b-instruct-2512` | `openweight-small` |
+| Génération de **code** (accès progressivement restreint, voir [Restrictions d'accès](#restrictions-dacces)) | `deepseek-v4-flash` | `openweight-code` |
+| **OCR** de documents scannés | `lightonocr-3-4b` | `openweight-ocr` |
+| **Embeddings** (recherche sémantique, RAG) | `bge-m3` | `openweight-embeddings` |
+| **Reranking** | `bge-reranker-v2-m3` | `openweight-rerank` |
+| **Transcription** audio | `whisper-large-v3` | `openweight-audio` |
+
+{% hint style="info" %}
+Pour des agents qui enchaînent des appels d'outils, `gpt-oss-120b` est le modèle le plus fiable (voir [Function calling & outils](../guides/function-calling.md)). Pour les outils de code, voir [Coder avec Albert API](../guides/code.md).
+{% endhint %}
+
+Albert API ne propose pas de génération d'images, de synthèse vocale (_text-to-speech_) ni de recherche web.
+
 Les recommandations d'usage ci-dessous proviennent de l'expérience des utilisateurs et ne sont pas garanties. Nous vous recommandons de tester différents modèles et leurs paramètres pour trouver ceux qui s'adapteront le mieux à vos besoins.
 
 Vos retours nous sont précieux pour améliorer les modèles et les recommandations d'usage. N'hésitez pas à nous les partager sur notre canal Tchap ou par mail (voir la page [Contact](https://ia.numerique.gouv.fr/outils-ia/albert-api/albert-api-contact/)).
@@ -394,9 +415,24 @@ Ce modèle est accessible uniquement aux administrations partenaires qui en font
 | `lightonocr-2-1b` (`lightonai/LightOnOCR-2-1B`) | 1er décembre 2026 | `lightonocr-3-4b` via `openweight-ocr` |
 | `qwen3-vl-embedding-8b` (`Qwen/Qwen3-VL-Embedding-8B`) | 1er décembre 2026 | Aucun remplaçant multimodal (alternative texte : `bge-m3`) |
 
+## Mises à jour du catalogue
+
+Le catalogue est mis à jour **environ une fois par trimestre**. Les modèles sont choisis en fonction des besoins des administrations et de la capacité de calcul disponible, qui est limitée : chaque nouveau modèle en remplace souvent un autre.
+
+* Les utilisateurs sont **prévenus avant le retrait** d'un modèle (par email et dans le [changelog](../ressources/changelog.md)).
+* Les modèles peu utilisés peuvent être retirés.
+* Les modèles extra-européens sont réservés à la génération de code.
+* Vous souhaitez proposer un modèle ? Écrivez-nous ou passez par [Tchap](../ressources/support.md) : les suggestions sont étudiées à chaque mise à jour.
+
 ## Restrictions d'accès
 
 - `mistral-medium-3-5` : réservé aux administrations partenaires. Alternative : `gpt-oss-120b`.
 - `mistral-ocr-4-1-1` : réservé aux administrations partenaires. Alternative : `lightonocr-3-4b`.
 - `deepseek-v4-flash` : accès progressivement restreint aux administrations partenaires. Aucune alternative ouverte pour le moment.
+
+Pour savoir si votre organisme est partenaire, rapprochez-vous de votre DSI ou de votre ministère de tutelle (voir [Administrations partenaires](../prise-en-main/acces-et-eligibilite.md#administrations-partenaires)). Les modèles réservés ne sont pas accessibles au niveau Production limitée.
+
+{% hint style="success" icon="sparkles" %}
+Vous hésitez entre plusieurs modèles ? Décrivez votre cas d'usage à l'[assistant IA de cette documentation](https://guides.ia.numerique.gouv.fr/albert-api?ask=Quel%20mod%C3%A8le%20Albert%20API%20choisir%20pour%20mon%20cas%20d%27usage%20%3F).
+{% endhint %}
   <!-- TODO: add the light code model when released -->
